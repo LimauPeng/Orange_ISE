@@ -6,10 +6,10 @@
 * **Duration**: 20 Apr – 3 May
 * **Team Members**:
 
-  * Member Tania
-  * Member Serenity
-  * Member Ruo Yi
-  * Member Mei Mei
+  * Member １　Tania
+  * Member ２　Serenity
+  * Member ３　Ruo Yi
+  * Member ４　Mei Mei
 
 ---
 
