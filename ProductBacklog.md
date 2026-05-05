@@ -67,9 +67,9 @@ The goal of Sprint 1 is to set up the project environment and implement the basi
 ## 6. Responsibilities
 
 * **Member Tania**: Project setup, main menu, coordination
-* **Member Serenity: Input validation, exit system
-* **Member Ruo Yi: Match structure design
-* **Member Mei Mei: Error handling and testing support
+* **Member Serenity**: Input validation, exit system
+* **Member Ruo Yi**: Match structure design
+* **Member Mei Mei**: Error handling and testing support
 
 ---
 
