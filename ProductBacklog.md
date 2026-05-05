@@ -44,12 +44,12 @@ The goal of Sprint 1 is to set up the project environment and implement the basi
 
 | Story ID | Task Description                 | Assigned To | Est. Hours |
 | -------- | -------------------------------- | ----------- | ---------- |
-| US-01    | Register player function         | Member 1    | 3 hrs      |
-| US-02    | Username validation              | Member 2    | 2 hrs      |
-| US-03    | Basic match scheduling structure | Member 3    | 4 hrs      |
-| US-12    | Input validation handling        | Member 4    | 3 hrs      |
-| US-13    | Main menu implementation         | Member 1    | 2 hrs      |
-| US-14    | Exit function                    | Member 2    | 1 hr       |
+| US-01    | Register player function         | Tania       | 3 hrs      |
+| US-02    | Username validation              | Serenity    | 2 hrs      |
+| US-03    | Basic match scheduling structure | Ruo Yi      | 4 hrs      |
+| US-12    | Input validation handling        | Mei Mei     | 3 hrs      |
+| US-13    | Main menu implementation         | Tania       | 2 hrs      |
+| US-14    | Exit function                    | Serenity    | 1 hr       |
 
 ---
 
@@ -69,13 +69,13 @@ The goal of Sprint 1 is to set up the project environment and implement the basi
 * **Member Tania**: Project setup, main menu, coordination
 * **Member Serenity: Input validation, exit system
 * **Member Ruo Yi: Match structure design
-* **Member Mei　Ｍｅｉ: Error handling and testing support
+* **Member Mei Mei: Error handling and testing support
 
 ---
 
 ## 7. Estimated Total Effort
 
-Total estimated effort for Sprint 1: **３０ hours**
+Total estimated effort for Sprint 1: **30 hours**
 
 ---
 
