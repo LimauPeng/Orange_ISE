@@ -1,87 +1,37 @@
-# Sprint Planning – Sprint 1
+## Product Backlog
 
-## 1. Sprint Information
-
-* **Sprint**: Sprint 1
-* **Duration**: 20 Apr – 3 May
-* **Team Members**:
-
-  * Member １　Tania
-  * Member ２　Serenity
-  * Member ３　Ruo Yi
-  * Member ４　Mei Mei
-
----
-
-## 2. Product Backlog
-
-| Story ID | Description                            | Priority | Est. Effort | Sprint   |
-| -------- | -------------------------------------- | -------- | ----------- | -------- |
-| US-01    | Register a new player                  | High     | 3 hrs       | Sprint 1 |
-| US-02    | Validate username (no duplicates)      | High     | 2 hrs       | Sprint 1 |
-| US-03    | Schedule a match between two players   | High     | 4 hrs       | Sprint 1 |
-| US-04    | Generate unique Match ID               | Medium   | 2 hrs       | Sprint 2 |
-| US-05    | Prevent duplicate match scheduling     | Medium   | 2 hrs       | Sprint 2 |
-| US-06    | Record match result (win/loss)         | High     | 5 hrs       | Sprint 2 |
-| US-07    | Update player statistics (wins/losses) | High     | 3 hrs       | Sprint 2 |
-| US-08    | Mark match as completed                | Medium   | 2 hrs       | Sprint 2 |
-| US-09    | View all matches                       | Medium   | 3 hrs       | Sprint 3 |
-| US-10    | Display leaderboard                    | High     | 4 hrs       | Sprint 3 |
-| US-11    | Sort players by wins and losses        | Medium   | 3 hrs       | Sprint 3 |
-| US-12    | Handle invalid inputs                  | High     | 3 hrs       | Sprint 3 |
-| US-13    | Display main menu                      | High     | 2 hrs       | Sprint 3 |
-| US-14    | Exit system                            | Low      | 1 hr        | Sprint 3 |
-
----
-
-## 3. Sprint Goal
-
-The goal of Sprint 1 is to set up the project environment and implement the basic structure of the system, including player registration, input validation, and the main menu. The team will also establish version control practices and prepare initial documentation.
-
----
-
-## 4. Selected Tasks for Sprint 1
-
-| Story ID | Task Description                 | Assigned To | Est. Hours |
-| -------- | -------------------------------- | ----------- | ---------- |
-| US-01    | Register player function         | Tania       | 3 hrs      |
-| US-02    | Username validation              | Serenity    | 2 hrs      |
-| US-03    | Basic match scheduling structure | Ruo Yi      | 4 hrs      |
-| US-12    | Input validation handling        | Mei Mei     | 3 hrs      |
-| US-13    | Main menu implementation         | Tania       | 2 hrs      |
-| US-14    | Exit function                    | Serenity    | 1 hr       |
-
----
-
-## 5. Task Breakdown
-
-* Set up GitHub repository and folder structure
-* Create `code/` and `documents/` directories
-* Write Product Backlog
-* Implement basic classes (Player, Match, Main)
-* Develop core functions (register player, menu)
-* Commit progress regularly
-
----
-
-## 6. Responsibilities
-
-* **Member Tania**: Project setup, main menu, coordination
-* **Member Serenity**: Input validation, exit system
-* **Member Ruo Yi**: Match structure design
-* **Member Mei Mei**: Error handling and testing support
-
----
-
-## 7. Estimated Total Effort
-
-Total estimated effort for Sprint 1: **30 hours**
-
----
-
-## 8. Notes
-
-* All documents will be saved in the `documents/` folder
-* All code will be saved in the `code/` folder
-* Commits will be made regularly with meaningful messages
-* Team will track progress using a Kanban Board
+| Story ID | Description                                  | Priority | Est. Effort | Sprint |
+|----------|----------------------------------------------|----------|-------------|--------|
+| US-01    | Create GitHub repository                     | High     | 1 hr        | Sprint 1 |
+| US-02    | Set up project folder structure              | High     | 1 hr        | Sprint 1 |
+| US-03    | Create branch-plan.md                        | High     | 2 hrs       | Sprint 1 |
+| US-04    | Prepare Product Backlog                      | High     | 2 hrs       | Sprint 1 |
+| US-05    | Conduct Sprint Planning meeting              | High     | 1 hr        | Sprint 1 |
+| US-06    | Record Minutes of Meeting (MoM)              | Medium   | 1 hr        | Sprint 1 |
+| US-07    | Set up Kanban Board in Jira                  | Medium   | 1 hr        | Sprint 1 |
+| US-08    | Design system classes and modules            | High     | 3 hrs       | Sprint 1 |
+| US-09    | Create Player class                          | High     | 3 hrs       | Sprint 1 |
+| US-10    | Implement register player feature            | High     | 4 hrs       | Sprint 1 |
+| US-11    | Validate username input                      | High     | 2 hrs       | Sprint 1 |
+| US-12    | Create main menu                             | High     | 3 hrs       | Sprint 1 |
+| US-13    | Handle invalid user input                    | High     | 3 hrs       | Sprint 1 |
+| US-14    | Create Match class                           | High     | 3 hrs       | Sprint 2 |
+| US-15    | Implement match scheduling feature           | High     | 4 hrs       | Sprint 2 |
+| US-16    | Generate unique Match ID                     | Medium   | 2 hrs       | Sprint 2 |
+| US-17    | Prevent duplicate match scheduling           | Medium   | 2 hrs       | Sprint 2 |
+| US-18    | Implement record match result feature        | High     | 5 hrs       | Sprint 2 |
+| US-19    | Update player win/loss statistics            | High     | 3 hrs       | Sprint 2 |
+| US-20    | Mark matches as completed                    | Medium   | 2 hrs       | Sprint 2 |
+| US-21    | Conduct Sprint Review meeting                | Medium   | 1 hr        | Sprint 2 |
+| US-22    | Create Sprint Review document                | Medium   | 2 hrs       | Sprint 2 |
+| US-23    | Implement view all matches feature           | Medium   | 3 hrs       | Sprint 3 |
+| US-24    | Implement leaderboard feature                | High     | 4 hrs       | Sprint 3 |
+| US-25    | Sort leaderboard by wins and losses          | Medium   | 3 hrs       | Sprint 3 |
+| US-26    | Design black-box test cases (EP & BVA)      | High     | 4 hrs       | Sprint 3 |
+| US-27    | Design white-box test cases                  | High     | 3 hrs       | Sprint 3 |
+| US-28    | Implement JUnit test cases                   | High     | 5 hrs       | Sprint 3 |
+| US-29    | Refactor code after review                   | Medium   | 3 hrs       | Sprint 3 |
+| US-30    | Prepare final report                         | High     | 6 hrs       | Sprint 3 |
+| US-31    | Take Git commit and branch screenshots       | Medium   | 1 hr        | Sprint 3 |
+| US-32    | Final debugging and system testing           | High     | 4 hrs       | Buffer Week |
+| US-33    | Finalise submission files and ZIP folder     | High     | 2 hrs       | Buffer Week |
