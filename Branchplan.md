@@ -19,12 +19,12 @@ This document explains the branch strategy used for the EpicArena Tournament Man
 
 | Branch Name | Purpose | Responsible Member |
 |-------------|---------|-------------------|
-| feature/player-registration | Register player feature | Member 1 |
-| feature/match-scheduling | Schedule matches feature | Member 2 |
-| feature/match-results | Record match results | Member 2 |
-| feature/leaderboard | Leaderboard display and sorting | Member 3 |
-| feature/view-matches | Display all matches | Member 3 |
-| feature/error-handling | Handle invalid input and errors | Member 4 |
+| feature/player-registration | Register player feature | Tania |
+| feature/match-scheduling | Schedule matches feature | Tania |
+| feature/match-results | Record match results | Rouyi |
+| feature/leaderboard | Leaderboard display and sorting | Rouyi |
+| feature/view-matches | Display all matches | Meimei |
+| feature/error-handling | Handle invalid input and errors | Meimei |
 
 ---
 
@@ -32,9 +32,9 @@ This document explains the branch strategy used for the EpicArena Tournament Man
 
 | Branch Name | Purpose | Responsible Member |
 |-------------|---------|-------------------|
-| testing/player-tests | JUnit tests for player features | Member 4 |
-| testing/match-tests | JUnit tests for match features | Member 4 |
-| testing/system-tests | Final system testing | All Members |
+| testing/player-tests | JUnit tests for player features | Serenity|
+| testing/match-tests | JUnit tests for match features | Serenity |
+| testing/system-tests | Final system testing | Serenity |
 
 ---
 
