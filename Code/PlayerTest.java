@@ -1,4 +1,4 @@
-package Main;
+package Code;
 
 import Main.Player;
 import org.junit.jupiter.api.BeforeEach;
