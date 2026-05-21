@@ -1,5 +1,3 @@
-package Code;
-
 public class PlayerManager {
     private Player[] players;
     private int playerCount;

@@ -1,5 +1,3 @@
-package Code;
-
 public class Player {
     private String username;
     private int wins;

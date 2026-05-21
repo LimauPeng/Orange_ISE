@@ -1,5 +1,4 @@
-package Code;
-
+package Code.test;
 import Main.PlayerManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
