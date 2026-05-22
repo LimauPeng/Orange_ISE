@@ -14,6 +14,29 @@ public class PlayerManager {
             System.out.println("Error: Username cannot be empty.");
             return false;
         }
+          // Remove extra spaces before and after username
+        username = username.trim();
+
+        // ===== YOUR PART =====
+        // Validation: Username must be between 3 and 15 characters
+        if (username.length() < 3 || username.length() > 15) {
+            System.out.println("Error: Username must be between 3 and 15 characters.");
+            return false;
+        }
+
+        // ===== YOUR PART =====
+        // Validation: Username cannot contain spaces
+        if (username.contains(" ")) {
+            System.out.println("Error: Username cannot contain spaces.");
+            return false;
+        }
+
+        // ===== YOUR PART =====
+        // Validation: Username can only contain letters and numbers
+        if (!username.matches("[a-zA-Z0-9]+")) {
+            System.out.println("Error: Username can only contain letters and numbers.");
+            return false;
+        }
 
         // Validation: Check if username is already taken (Case-Insensitive)
         for (int i = 0; i < playerCount; i++) {
