@@ -1,109 +1,168 @@
-public class TournamentManager
-{
-    private Match[] matches;//it is an array that stores many Match objects.
-    private int matchCount;//counts how many matches have been added.
-    private int nextMatchNumber;//used to generate the next match ID, like M001, M002, and M003.
+package Code;
 
-    public TournamentManager()//constructor sets up the tournament manager. 
-    {
-        matches = new Match[100];//it creates an array that can store up to 100 matches.
-        matchCount = 0;//At the start, there are no matches, so matchCount is 0.
-        nextMatchNumber = 1;//The first match number starts from 1.
+public class TournamentManager {
+    private Match[] matches;
+    private int matchCount;
+    private int nextMatchNumber;
+
+    public TournamentManager() {
+        this.matches = new Match[100];
+        this.matchCount = 0;
+        this.nextMatchNumber = 1;
     }
 
-    public String generateMatchId()//creates a unique match ID automatically.
-    {
-        String matchId;
-
-        if(nextMatchNumber < 10)//If the match number is 1, it becomes M001.
-        {
-            matchId = "M00" + nextMatchNumber;
-        }
-        else if(nextMatchNumber < 100)//If the match number is 10, it becomes M010.
-        {
-            matchId = "M0" + nextMatchNumber;
-        }
-        else
-        {
-            matchId = "M" + nextMatchNumber;
-        }
-
-        nextMatchNumber = nextMatchNumber + 1;
-        //After creating the ID, nextMatchNumber increases by 1, so the next match will get a new ID.
-        return matchId;
+    // Zero-padding string builder
+    private String generateMatchId() {
+        String id = String.format("M%03d", nextMatchNumber);
+        nextMatchNumber++;
+        return id;
     }
 
-    public boolean isMatchAlreadyScheduled(String username1, String username2)
-    {//checks whether the two players already have a pending match.
-        boolean found;
-        int i;
-
-        found = false;
-        i = 0;
-        //It loops through all existing matches.
-        while(i < matchCount && found == false)
-        {
-            if(matches[i].hasSamePlayers(username1, username2) && matches[i].isPending())
-            {
-                found = true;//If both are true, it returns true.
+    // Centered Private Helper: Reuses match linear search loop to eliminate duplication
+    private Match findMatch(String matchId) {
+        if (matchId == null) return null;
+        for (int i = 0; i < matchCount; i++) {
+            if (matches[i].getMatchId().equalsIgnoreCase(matchId.trim())) {
+                return matches[i];
             }
-
-            i = i + 1;
         }
+        return null;
+    }
 
-        return found;
-    }//That means the system should not schedule the same match again.
+    public boolean isMatchAlreadyScheduled(String username1, String username2) {
+        for (int i = 0; i < matchCount; i++) {
+            if (matches[i].hasSamePlayers(username1, username2) && matches[i].isPending()) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    public boolean addMatch(String username1, String username2)
-    {//adds a new match to the system.
-        boolean added;
-        String matchId;
-
-        added = false;
-
-        if(username1.equalsIgnoreCase(username2))
-        {//First, it checks whether both usernames are the same. 
+    /**
+     * Feature 2: Schedule Match
+     */
+    public boolean addMatch(PlayerManager playerManager, String username1, String username2) {
+        if (username1.equalsIgnoreCase(username2)) {
             System.out.println("Error: Players must be different.");
-        }//If same, the match cannot be created.
-        else if(isMatchAlreadyScheduled(username1, username2))
-        {//checks whether the same match is already scheduled.
+            return false;
+        }
+        if (!playerManager.playerExists(username1) || !playerManager.playerExists(username2)) {
+            System.out.println("Error: One or both players are not registered in the system.");
+            return false;
+        }
+        if (isMatchAlreadyScheduled(username1, username2)) {
             System.out.println("Error: Match already scheduled.");
-        }//If yes, it will not create a duplicate match.
-        else if(matchCount >= matches.length)
-        {//checks whether the match array is full.
+            return false;
+        }
+        if (matchCount >= matches.length) {
             System.out.println("Error: Match list is full.");
-        }//If the array is full, it cannot add more matches.
-        else
-        {//If all checks pass, the system generates a match ID, creates a new Match object, stores it inside the array, and increases matchCount by 1.
-            matchId = generateMatchId();
-            matches[matchCount] = new Match(matchId, username1, username2);
-            matchCount = matchCount + 1;
+            return false;
+        }
 
-            System.out.println("Match scheduled successfully.");
-            System.out.println("Match ID: " + matchId);
-            added = true;
-        }//It returns true if the match is added successfully. vice versa
+        String matchId = generateMatchId();
+        matches[matchCount] = new Match(matchId, username1, username2);
+        matchCount++;
 
-        return added;
+        System.out.println("Match scheduled successfully.");
+        System.out.println("Match ID: " + matchId);
+        return true;
     }
 
-    public void viewAllMatches()//displays all matches in the system.
-    {
-        int i;
+    /**
+     * Feature 3: Record Match Result
+     */
+    public boolean recordMatchResult(PlayerManager playerManager, String matchId, String winnerUsername) {
+        Match targetMatch = findMatch(matchId); // Reuse search helper
 
+        if (targetMatch == null) {
+            System.out.println("Error: Match ID '" + matchId + "' not found.");
+            return false;
+        }
+        if (!targetMatch.isPending()) {
+            System.out.println("Error: Results have already been recorded for this match.");
+            return false;
+        }
+
+        String p1 = targetMatch.getPlayer1Username();
+        String p2 = targetMatch.getPlayer2Username();
+
+        if (!winnerUsername.equalsIgnoreCase(p1) && !winnerUsername.equalsIgnoreCase(p2)) {
+            System.out.println("Error: Player '" + winnerUsername + "' is not a participant in match " + matchId + ".");
+            return false;
+        }
+
+        targetMatch.completeMatch(winnerUsername);
+        String loserUsername = targetMatch.getLoserUsername();
+
+        // Fetches directly via optimized reference pointer without duplicate loops
+        Player winnerObj = playerManager.getPlayerAt(winnerUsername);
+        Player loserObj = playerManager.getPlayerAt(loserUsername);
+
+        if (winnerObj != null && loserObj != null) {
+            winnerObj.incrementWins();
+            loserObj.incrementLosses();
+            System.out.println("Match result updated successfully! Winner: " + winnerUsername);
+            return true;
+        }
+
+        System.out.println("Error: Data mapping mapping mismatch.");
+        return false;
+    }
+
+    public void viewAllMatches() {
         System.out.println("--- All Matches ---");
-        System.out.println("Match\tPlayer 1\tPlayer 2\tStatus");
+        System.out.printf("%-10s %-15s %-15s %-12s\n", "Match ID", "Player 1", "Player 2", "Status");
+        System.out.println("----------------------------------------------------");
 
-        if(matchCount == 0)
-        {
+        if (matchCount == 0) {
             System.out.println("No matches found.");
-        }//If there are no matches, it prints No matches found.
-        else
-        {
-            for(i = 0; i < matchCount; i = i + 1)
-            {
-                matches[i].displayMatch();
+            return;
+        }
+        for (int i = 0; i < matchCount; i++) {
+            matches[i].displayMatch();
+        }
+    }
+
+    /**
+     * Feature 4: Display Sorted Leaderboard
+     */
+    public void viewLeaderboard(PlayerManager playerManager) {
+        int count = playerManager.getPlayerCount();
+        System.out.println("\n================= EPICARENA LEADERBOARD =================");
+        
+        if (count == 0) {
+            System.out.println("No player registration records found to calculate rankings.");
+            return;
+        }
+
+        Player[] sortedList = new Player[count];
+        System.arraycopy(playerManager.getPlayers(), 0, sortedList, 0, count);
+
+        // Sorting Logic (Wins descending, losses ascending break-tie tier)
+        for (int i = 0; i < count - 1; i++) {
+            for (int j = 0; j < count - i - 1; j++) {
+                boolean swapNeeded = false;
+
+                if (sortedList[j].getWins() < sortedList[j + 1].getWins()) {
+                    swapNeeded = true;
+                } else if (sortedList[j].getWins() == sortedList[j + 1].getWins() && 
+                           sortedList[j].getLosses() > sortedList[j + 1].getLosses()) {
+                    swapNeeded = true;
+                }
+
+                if (swapNeeded) {
+                    Player temp = sortedList[j];
+                    sortedList[j] = sortedList[j + 1];
+                    sortedList[j + 1] = temp;
+                }
             }
-        }//If there are matches, it loops through the match array and calls displayMatch() for each match.
+        }
+
+        System.out.printf("%-6s %-20s %-8s %-8s\n", "Rank", "Username", "Wins", "Losses");
+        System.out.println("---------------------------------------------------------");
+        for (int i = 0; i < count; i++) {
+            System.out.printf("%-6d %-20s %-8d %-8d\n", 
+                (i + 1), sortedList[i].getUsername(), sortedList[i].getWins(), sortedList[i].getLosses());
+        }
     }
 }

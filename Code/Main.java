@@ -1,8 +1,10 @@
+package Code;
+
 import java.util.Scanner;
 
 public class Main {
-    // Instantiate the core manager class to handle business logic, keeping Main clean
-    private static final TournamentManager manager = new TournamentManager();
+    private static final PlayerManager playerManager = new PlayerManager();
+    private static final TournamentManager tournamentManager = new TournamentManager();
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -13,10 +15,8 @@ public class Main {
         while (running) {
             printMenu();
             System.out.print("Please select an option (1-6): ");
-            
-            // Use nextLine() to prevent the program from crashing on non-integer inputs
             String input = scanner.nextLine().trim();
-            System.out.println(); // Empty line for better readability
+            System.out.println(); 
 
             switch (input) {
                 case "1":
@@ -29,10 +29,10 @@ public class Main {
                     handleRecordResult(scanner);
                     break;
                 case "4":
-                    manager.viewAllMatches();
+                    tournamentManager.viewAllMatches();
                     break;
                 case "5":
-                    manager.viewLeaderboard();
+                    tournamentManager.viewLeaderboard(playerManager);
                     break;
                 case "6":
                     System.out.println("Thank you for using the EpicArena system. Goodbye!");
@@ -46,9 +46,6 @@ public class Main {
         scanner.close();
     }
 
-    /**
-     * Prints the main menu options.
-     */
     private static void printMenu() {
         System.out.println("---------------------------------------");
         System.out.println("1. Register Player");
@@ -60,51 +57,42 @@ public class Main {
         System.out.println("---------------------------------------");
     }
 
-    /**
-     * Handles the user interaction for registering a player.
-     */
     private static void handleRegisterPlayer(Scanner scanner) {
         System.out.print("Enter the username of the new player: ");
         String username = scanner.nextLine().trim();
-        if (username.isEmpty()) {
-            System.out.println("[Error] Username cannot be empty!\n");
-            return;
+        if (validateRequiredInput(username)) {
+            playerManager.registerPlayer(username);
         }
-        // Route to the manager class
-        manager.registerPlayer(username);
     }
 
-    /**
-     * Handles the user interaction for scheduling a match.
-     */
     private static void handleScheduleMatch(Scanner scanner) {
-        System.out.print("Enter Player A's username: ");
+        System.out.print("Enter Player 1's username: ");
         String playerA = scanner.nextLine().trim();
-        System.out.print("Enter Player B's username: ");
+        System.out.print("Enter Player 2's username: ");
         String playerB = scanner.nextLine().trim();
         
-        if (playerA.isEmpty() || playerB.isEmpty()) {
-            System.out.println("[Error] Usernames cannot be empty!\n");
-            return;
+        if (validateRequiredInput(playerA) && validateRequiredInput(playerB)) {
+            tournamentManager.addMatch(playerManager, playerA, playerB);
         }
-        // Route to the manager class
-        manager.scheduleMatch(playerA, playerB);
     }
 
-    /**
-     * Handles the user interaction for recording a match result.
-     */
     private static void handleRecordResult(Scanner scanner) {
         System.out.print("Enter the Match ID: ");
         String matchId = scanner.nextLine().trim();
         System.out.print("Enter the winner's username: ");
         String winner = scanner.nextLine().trim();
         
-        if (matchId.isEmpty() || winner.isEmpty()) {
-            System.out.println("[Error] Inputs cannot be empty!\n");
-            return;
+        if (validateRequiredInput(matchId) && validateRequiredInput(winner)) {
+            tournamentManager.recordMatchResult(playerManager, matchId, winner);
         }
-        // Route to the manager class
-        manager.recordMatchResult(matchId, winner);
+    }
+
+    // Shared Helper validation method to eliminate repetitive empty string check blocks
+    private static boolean validateRequiredInput(String data) {
+        if (data == null || data.isEmpty()) {
+            System.out.println("[Error] Inputs cannot be left empty!\n");
+            return false;
+        }
+        return true;
     }
 }
