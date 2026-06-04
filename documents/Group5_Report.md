@@ -195,7 +195,11 @@ Our initial duplicate-username test failed because the lookup logic used `.equal
 
 We used Git to collaborate safely. Our production code stayed safe on the `Main` branch. Every team member created separate feature branches (like `feature/player-registration`) to do their work. Once local code passed testing, we used Pull Requests to merge them back into `Main`.
 
-*(Note: Paste your Git commit history or branch network graph screenshot here!)*
+### Git Commit History
+![Terminal screenshot of git log showing recent commits](images/git-history.png)
+
+### Git Branch Structure
+![Terminal screenshot of git branch graph showing feature branches and merges](images/git-branches.png)
 
 
 
