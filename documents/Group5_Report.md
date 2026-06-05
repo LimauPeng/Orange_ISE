@@ -287,14 +287,52 @@ We used Git to collaborate safely. Our production code stayed safe on the `Main`
 
 ### 7.1 Task A: Ethical Issues
 
-1. **Flawed Leaderboards:** If a sorting bug shows the wrong winner during a real-cash prize tournament, the real winner loses money. This opens EpicArena up to lawsuits.
-2. **No Security Logs:** The app doesn't log administrative changes. A corrupt tournament organizer could manually change win/loss numbers to steal prize pools with no trail left behind.
-3. **Hardcoded Array Limits:** The app crashes at 101 entries due to static arrays (max 100). If the system crashes during a live, high-stakes final, sponsors and players lose money immediately.
+#### 1. Incorrect Leaderboard and Unfair Prize Distribution
+
+One ethical issue is the possibility of an incorrect leaderboard. EpicArena may be used for tournaments with real cash prizes in the future. If the sorting logic has an error, the leaderboard may rank the wrong player as the winner. For example, a player with more wins may be placed below another player because the system does not sort wins and losses correctly.
+
+This can cause serious harm because the real winner may lose prize money, ranking points, or public recognition. It can also damage the trust between players and EpicArena. Players may feel that the system is unfair, even if the mistake was caused by a software bug and not by human cheating. In a large tournament, this could lead to complaints, disputes, refund requests, or legal issues. Therefore, leaderboard accuracy is not only a technical issue but also an ethical issue because it affects fairness and user trust.
+
+#### 2. Lack of Security Logs and Accountability
+
+Another ethical issue is the lack of security logs. If the system does not record administrative actions, it is difficult to know who changed a match result, when the change happened, and what was changed. For example, a tournament admin could enter the wrong winner or purposely change a result to help a friend win. Without logs, EpicArena would not have clear evidence to investigate the problem.
+
+This can harm both players and the company. Honest players may lose their correct ranking or prize because of unfair changes. The company may also lose credibility because it cannot prove whether the result was correct or manipulated. In tournaments involving money, every change to match results should be traceable. Without accountability, the system becomes easier to abuse and harder to audit.
+
+#### 3. System Crash Due to Hardcoded Array Limits
+
+The current system uses fixed array limits, such as a maximum of 100 players or matches. This can become an ethical issue if EpicArena expands and the system is used for larger tournaments. If more than 100 players or matches are added, the system may reject new entries or crash during an important event.
+
+This can cause harm because players may be unable to register even though they are eligible. If the system crashes during a live tournament, match results may be delayed, lost, or recorded incorrectly. Sponsors, players, and organisers may lose time and money. This issue is related to professional responsibility because software developers should design systems that are reliable enough for the expected real-world use. If the team knows the system may grow but keeps a weak design, it could be unfair to future users.
+
+#### 4. Incomplete Input Validation and Human Error
+
+A further ethical issue is incomplete input validation. Tournament admins may accidentally enter wrong usernames, wrong match IDs, or invalid winner names. If the system does not check all invalid inputs carefully, incorrect data may be accepted. For example, the admin may record a winner who is not part of the match, or schedule the same players repeatedly.
+
+This can harm the tournament because the stored data becomes unreliable. Once wrong results enter the system, the leaderboard, match history, and player statistics may all become incorrect. This can affect player reputation and tournament fairness. Even if the mistake is accidental, the impact is still serious because players depend on the system to keep correct records. Therefore, the system should guide the admin clearly and reject invalid actions before they affect tournament data.
 
 ### 7.2 Task B: Applying Guidelines (IEEE-CS Code of Ethics)
 
-1. **Principle 1.03 & 3.03 (Public Interest & Product Standards):** We must refactor our code to use dynamic lists (`ArrayList`) instead of fixed arrays to prevent system crashes. Code must pass automated testing before deployment to protect user investments.
-2. **Principle 2.06 & 6.01 (Honesty & Profession Integrity):** We must build an automated, un-editable action log file. Every time an admin registers a score or changing ranking stats, it must save an entry showing who did it. This keeps the tournament platform fair and honest.
+#### 1. Principle 1.03 and Principle 3.03: Public Interest and Product Standards
+
+IEEE-CS Principle 1.03 focuses on approving software only when it is safe and meets proper standards. Principle 3.03 focuses on identifying and addressing ethical, economic, cultural, legal, and environmental issues related to software projects. These principles are important for the EpicArena system because tournament results can affect rankings, prizes, and player trust.
+
+To follow these guidelines, our team should improve reliability before the system is used in a real tournament. For example, the leaderboard sorting logic should be tested carefully with different cases, such as players with different wins, players with the same wins, and players with different losses. The system should also be refactored to use dynamic data structures such as `ArrayList` instead of fixed-size arrays. This would reduce the risk of system failure when the number of players or matches increases.
+
+Applying these guidelines helps protect the public interest because players depend on the system to produce fair and accurate results. If the software is not tested properly, a player may lose a prize or ranking unfairly. Therefore, automated testing, code review, and proper data structure choices are professional responsibilities, not just optional improvements.
+
+#### 2. Principle 2.06 and Principle 6.01: Honesty, Accountability, and Professional Integrity
+
+IEEE-CS Principle 2.06 focuses on identifying and reporting risks that may cause harm. Principle 6.01 focuses on supporting an ethical professional environment. These principles apply to EpicArena because the system handles tournament records, match results, and leaderboard positions. If results can be changed without tracking, the system becomes less transparent and easier to misuse.
+
+To follow these guidelines, our team should add an audit log feature. Every important admin action should be recorded, such as registering a player, scheduling a match, recording a result, or changing a match status. The log should include the action, date and time, and the admin who performed it. This makes the system more accountable because suspicious changes can be reviewed later.
+
+This suggestion helps prevent dishonest behaviour and protects fair competition. If a player complains about an incorrect result, EpicArena can check the log instead of relying only on memory or screenshots. It also encourages professional behaviour because admins know that important actions are traceable. This makes the system more trustworthy for players, organisers, and sponsors.
+
+### Summary of Ethics Improvements
+
+Overall, the main ethical risks in the EpicArena system are unfair ranking, lack of accountability, system reliability limits, and invalid input handling. These problems can affect real players, especially if the tournament involves cash prizes or public rankings. To reduce these risks, the system should include stronger testing, better input validation, dynamic data storage, and a clear audit log. These improvements help the team follow professional software engineering standards and protect fairness in the tournament environment.
+
 
 
 
