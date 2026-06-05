@@ -10,7 +10,7 @@ Attendees:
 
 Absent:
 ● Mei Mei
-● Rouyi
+● Ruoyi
 Reason: Did not attend class
 
 Agenda:
@@ -24,7 +24,7 @@ Discussion Summary:
 ● Identified required documentation and planning files.
 ● Decided to begin with basic Java class structure.
 ● Selected initial feature: player registration.
-● Planned a follow-up meeting including all members (Mei Mei and Rouyi).
+● Planned a follow-up meeting including all members (Mei Mei and Ruoyi).
 
 Tasks Assigned:
 1. Create GitHub repository
@@ -36,7 +36,7 @@ Tasks Assigned:
 7. Implement register player functionality
 
 Next Meeting:
-● With all members (including Mei Mei and Rouyi)
+● With all members (including Mei Mei and Ruoyi)
 ● Date/Time: To be confirmed
 
 Work Session:
