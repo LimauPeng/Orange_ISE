@@ -21,7 +21,7 @@ EpicArena is a command-line Java application built to manage esports tournaments
 
 * **OS/Environment:** WSL (Ubuntu 24.04 LTS)
 * **Language:** Java (OpenJDK 21)
-* **Testing:** JUnit 5 Standalone Console Engine
+* **Testing:** JUnit 4 with Gradle test runner
 * **Version Control:** Git & GitHub
 
 ### Key Learnings
@@ -150,28 +150,48 @@ This improves reuse because the same helper methods can be called by different p
 
 ### Testing Approach
 
-We used **Equivalence Partitioning (EP)** to test split inputs into good categories (valid data) and bad categories (errors). We used **Boundary Value Analysis (BVA)** to test the exact character length limits (3 to 15 characters) allowed for usernames.
+We used **Equivalence Partitioning (EP)** to divide the inputs into valid and invalid groups. This helps us test whether the system accepts correct data and rejects incorrect data. We used **Boundary Value Analysis (BVA)** mainly for username length because usernames must follow a minimum and maximum length rule.
 
-#### Equivalence Partitioning (EP)
+The test data includes student last names and the last four digits of student IDs, such as `Lee3859` and `Ampah4101`.
 
-| Test ID | Module | Category | Test Data | Expected Output |
-| --- | --- | --- | --- | --- |
-| **EP-01** | `registerPlayer` | Valid Input | username="Serenity5410" | Account registered successfully. |
-| **EP-02** | `registerPlayer` | Empty String | username="   " | Error: Username cannot be empty. |
-| **EP-03** | `registerPlayer` | Special Characters | username="Gamer!" | Error: Only letters and numbers allowed. |
-| **EP-04** | `registerPlayer` | Duplicate Entry | username="Serenity5410" (twice) | Error: Username is already taken. |
-| **EP-05** | `addMatch` | Valid Setup | user1="Ali", user2="Ben" | Match scheduled. ID: M001. |
-| **EP-06** | `addMatch` | Same Player | user1="Ali", user2="Ali" | Error: Players must be different. |
-| **EP-07** | `addMatch` | Unregistered Player | user1="Ali", user2="Ghost" | Error: Player does not exist. |
+### Equivalence Partitioning (EP)
 
-#### Boundary Value Analysis (BVA)
+| Test ID   | Module              | Category                                     | Test Data                                                    | Expected Output                                                                   |
+| --------- | ------------------- | -------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| **EP-01** | `registerPlayer`    | Valid username                               | username = `"Lee3859"`                                       | Player is registered successfully.                                                |
+| **EP-02** | `registerPlayer`    | Valid username using last name and ID digits | username = `"Ampah4101"`                                     | Player is registered successfully.                                                |
+| **EP-03** | `registerPlayer`    | Empty username                               | username = `""`                                              | Error message is displayed because username cannot be empty.                      |
+| **EP-04** | `registerPlayer`    | Invalid symbol                               | username = `"Gamer!"`                                        | Error message is displayed because username can only contain letters and numbers. |
+| **EP-05** | `registerPlayer`    | Duplicate username                           | username = `"Lee3859"` registered twice                      | Error message is displayed because the username is already taken.                 |
+| **EP-06** | `playerExists`      | Existing player                              | stored username = `"Lee3859"`, search username = `"Lee3859"` | Returns `true`.                                                                   |
+| **EP-07** | `playerExists`      | Non-existing player                          | search username = `"Ghost"`                                  | Returns `false`.                                                                  |
+| **EP-08** | `addMatch`          | Valid match                                  | player1 = `"Lee3859"`, player2 = `"Ampah4101"`               | Match is scheduled successfully with match ID `M001`.                             |
+| **EP-09** | `addMatch`          | Same player selected                         | player1 = `"Lee3859"`, player2 = `"Lee3859"`                 | Error message is displayed because players must be different.                     |
+| **EP-10** | `addMatch`          | Unregistered player                          | player1 = `"Lee3859"`, player2 = `"Ghost"`                   | Error message is displayed because one or both players are not registered.        |
+| **EP-11** | `addMatch`          | Duplicate pending match                      | `Lee3859` vs `Ampah4101`, then `Ampah4101` vs `Lee3859`      | Error message is displayed because the match is already scheduled.                |
+| **EP-12** | `recordMatchResult` | Valid result                                 | matchId = `"M001"`, winner = `"Lee3859"`                     | Result is recorded. Winner gains 1 win and loser gains 1 loss.                    |
+| **EP-13** | `recordMatchResult` | Invalid match ID                             | matchId = `"M999"`, winner = `"Lee3859"`                     | Error message is displayed because the match ID is not found.                     |
+| **EP-14** | `recordMatchResult` | Winner not in match                          | matchId = `"M001"`, winner = `"Promity"`                     | Error message is displayed because the winner is not one of the match players.    |
+| **EP-15** | `recordMatchResult` | Result recorded twice                        | Record result for `M001` two times                           | Error message is displayed because the result has already been recorded.          |
+| **EP-16** | `viewAllMatches`    | No matches                                   | No match has been scheduled                                  | The system displays that there are no matches found.                              |
+| **EP-17** | `viewAllMatches`    | Match exists                                 | One pending match exists                                     | The system displays match ID, player 1, player 2, and pending status.             |
+| **EP-18** | `viewLeaderboard`   | No players                                   | No registered players                                        | The system displays that no players are registered.                               |
+| **EP-19** | `viewLeaderboard`   | Players with results                         | `Lee3859` beats `Ampah4101`                                  | The system displays the leaderboard with player names, wins, and losses.          |
+| **EP-20** | `viewLeaderboard`   | Same wins but different losses               | Player A has 2 wins 0 losses, Player B has 2 wins 1 loss     | Player A is ranked higher because they have fewer losses.                         |
 
-| Test ID | Module | Boundary Limit | Test Data | Expected Output |
-| --- | --- | --- | --- | --- |
-| **BVA-01** | `registerPlayer` | Exact Lower Limit (3 Chars) | username="Tan" | Registered successfully. |
-| **BVA-02** | `registerPlayer` | Below Lower Limit (2 Chars) | username="Ta" | Error: Must be 3–15 characters. |
-| **BVA-03** | `registerPlayer` | Exact Upper Limit (15 Chars) | username="UserFifteen1234" | Registered successfully. |
-| **BVA-04** | `registerPlayer` | Above Upper Limit (16 Chars) | username="UserSixteen12345" | Error: Must be 3–15 characters. |
+### Boundary Value Analysis (BVA)
+
+| Test ID    | Module              | Boundary Limit                          | Test Data                                           | Expected Output                                                                  |
+| ---------- | ------------------- | --------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------- |
+| **BVA-01** | `registerPlayer`    | Exact lower limit, 3 characters         | username = `"Lee"`                                  | Player is registered successfully.                                               |
+| **BVA-02** | `registerPlayer`    | Below lower limit, 2 characters         | username = `"Li"`                                   | Error message is displayed because username must be between 3 and 15 characters. |
+| **BVA-03** | `registerPlayer`    | Exact upper limit, 15 characters        | username = `"TaniaShaikh1234"`                      | Player is registered successfully.                                               |
+| **BVA-04** | `registerPlayer`    | Above upper limit, 16 characters        | username = `"TaniaShaikh12345"`                     | Error message is displayed because username must be between 3 and 15 characters. |
+| **BVA-05** | `addMatch`          | Minimum valid registered players        | 2 registered players: `"Lee3859"` and `"Ampah4101"` | Match can be scheduled successfully.                                             |
+| **BVA-06** | `addMatch`          | Below minimum players                   | Only 1 registered player: `"Lee3859"`               | Match cannot be scheduled because two different registered players are required. |
+| **BVA-07** | `recordMatchResult` | First valid match ID                    | matchId = `"M001"`, winner = `"Lee3859"`            | Result is recorded successfully.                                                 |
+| **BVA-08** | `recordMatchResult` | Invalid match ID outside existing range | matchId = `"M000"` or `"M999"`                      | Error message is displayed because the match ID is not found.                    |
+
 
 
 
@@ -203,27 +223,51 @@ White-box testing checks the paths inside our code branches (`if` statements and
 
 ### How to Run the JUnit Tests inside WSL
 
-# 1. Compile everything
-javac -cp .:lib/junit-platform-console-standalone.jar Code/*.java test/*.java
+The JUnit test file is saved inside the `Code/test/` folder as `SystemJUnitTest.java`. The test suite uses JUnit 4 and a Gradle test runner. The tests were written to check player registration, match scheduling, match result recording, leaderboard display, and match display.
 
-# 2. Run the tests
-java -jar lib/junit-platform-console-standalone.jar --class-path . --scan-class-path
+To run the test code in WSL, use the following commands:
 
-
+```bash
+cd Code/test
+chmod +x unittest
+chmod +x buildsystem/gradlew
+sh unittest
+```
 
 ### Test Results Summary Table
 
-| Test Suite Class | Tests Run | Passed | Failed | Success Rate |
-| --- | --- | --- | --- | --- |
-| `PlayerManagerTest` | 8 | 8 | 0 | 100% |
-| `TournamentManagerTest` | 7 | 7 | 0 | 100% |
-| **Total Pipeline** | **15** | **15** | **0** | **100%** |
+| Test Suite Class  | Tests Run | Passed | Failed | Success Rate |
+| ----------------- | --------- | ------ | ------ | ------------ |
+| `SystemJUnitTest` | 25        | 25     | 0      | 100%         |
+
+### Test Summary Table
+
+| Module Name         | BB: EP Design | BB: BVA Design | WB Design | EP Tests Code       | BVA Tests Run       | WB Tests Run        |
+| ------------------- | ------------- | -------------- | --------- | ------------------- | ------------------- | ------------------- |
+| `Player`            | Done          | Not done       | Done      | Implemented and run | Not implemented     | Implemented and run |
+| `registerPlayer`    | Done          | Done           | Done      | Implemented and run | Implemented and run | Implemented and run |
+| `playerExists`      | Done          | Not done       | Done      | Implemented and run | Not implemented     | Implemented and run |
+| `Match`             | Done          | Not done       | Done      | Implemented and run | Not implemented     | Implemented and run |
+| `addMatch`          | Done          | Done           | Done      | Implemented and run | Implemented and run | Implemented and run |
+| `recordMatchResult` | Done          | Done           | Done      | Implemented and run | Implemented and run | Implemented and run |
+| `viewAllMatches`    | Done          | Not done       | Not done  | Implemented and run | Not implemented     | Not implemented     |
+| `viewLeaderboard`   | Done          | Not done       | Done      | Implemented and run | Not implemented     | Implemented and run |
+
+### JUnit Test Result Screenshot
+
+![JUnit test result screenshot](Sprint/images/junit-result.png)
+
+### Discussion of Test Results
+
+All JUnit tests passed successfully. The tests covered different parts of the system, including valid input, invalid input, duplicate usernames, same-player matches, invalid match IDs, completed match results, and leaderboard ranking. This shows that the main features of the EpicArena Tournament Management System worked as expected.
+
+The tests also helped us confirm that the system handles errors without crashing. For example, invalid usernames were rejected, duplicate usernames were blocked, unregistered players could not be scheduled into matches, and match results could not be recorded twice.
 
 ### Fixes and Adjustments
 
-Our initial duplicate-username test failed because the lookup logic used `.equals()`. This allowed `"ali"` and `"Ali"` to be registered as separate players. We fixed this by changing the code to use `.equalsIgnoreCase()`. Now, case-insensitive duplicates are blocked properly, and all 15 tests pass.
+During testing, the duplicate username test showed that usernames with different letter cases could be treated as different players. For example, `"Ali"` and `"ali"` could be accepted as separate usernames if normal `.equals()` comparison was used. This was fixed by using `.equalsIgnoreCase()` in the player searching logic.
 
-*(Note: Paste your terminal JUnit success screenshot here!)*
+Some tests also required checking match data without directly accessing private fields. To support this while still keeping encapsulation, getter methods such as `getMatchCount()` and `getMatchAt()` were added to `TournamentManager`. This allowed the test cases to check match results properly while keeping the match array private.
 
 
 
@@ -233,11 +277,9 @@ Our initial duplicate-username test failed because the lookup logic used `.equal
 
 We used Git to collaborate safely. Our production code stayed safe on the `Main` branch. Every team member created separate feature branches (like `feature/player-registration`) to do their work. Once local code passed testing, we used Pull Requests to merge them back into `Main`.
 
-### Git Commit History
-![Terminal screenshot of git log showing recent commits](images/git-history.png)
+![Terminal screenshot of git log showing recent commits](Sprint/images/git-history.png)
 
-### Git Branch Structure
-![Terminal screenshot of git branch graph showing feature branches and merges](images/git-branches.png)
+![Terminal screenshot of git branch graph showing feature branches and merges](Sprint/images/git-branches.png)
 
 
 
