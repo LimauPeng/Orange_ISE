@@ -65,6 +65,11 @@ Run the program:
 ```bash
 java Main.java
 ```
+or
+
+```bash
+java Main
+```
 
 After running the program, the main menu will appear:
 
