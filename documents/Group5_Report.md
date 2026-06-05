@@ -21,7 +21,7 @@ EpicArena is a command-line Java application built to manage esports tournaments
 
 * **OS/Environment:** WSL (Ubuntu 24.04 LTS)
 * **Language:** Java (OpenJDK 21)
-* **Testing:** JUnit 5 Standalone Console Engine
+* **Testing:** JUnit 4 with Gradle test runner
 * **Version Control:** Git & GitHub
 
 ### Key Learnings
@@ -89,31 +89,60 @@ The system splits tasks across four core classes (`Player`, `Match`, `PlayerMana
 
 ### Explanation of Modularity Principles
 
-We focused on **High Cohesion** and **Low Coupling**. `Main.java` only handles user menus and screen prints. It hands off all data storage and math to `PlayerManager` and `TournamentManager`. Each method does exactly one job. Classes communicate by passing objects as parameters rather than using global variables. This keeps the code clean and easy to update later.
+Our system applies modularity by separating the program into different classes with clear responsibilities. `Main.java` handles the menu, user input, and screen interaction. `PlayerManager.java` manages player registration, player searching, and leaderboard display. `TournamentManager.java` manages match scheduling, match searching, match results, and match display. `Player.java` stores player details, while `Match.java` stores match details.
+
+This structure improves **high cohesion** because each class focuses on one main area of responsibility. It also improves **low coupling** because the classes communicate through method calls and parameters instead of directly changing each other's internal data. Most fields are kept private, so the data is protected and updated through methods. Helper methods such as `findPlayerIndex()`, `findMatch()`, and `validateRequiredInput()` were also used to reduce repeated code and make the program easier to maintain.
 
 ### Code Review Checklist
 
-1. **Single Responsibility:** Does each method do only one specific job? (Yes)
-2. **Encapsulation:** Are variables kept `private` to prevent unsafe external access? (Yes)
-3. **Data Redundancy (DRY):** Is the code free of duplicate loops and hardcoded values? (Yes)
-4. **Input Sanitization:** Does the program block empty or invalid inputs? (Yes)
-5. **Identifier Clarity:** Are names clear and descriptive? (Yes)
-6. **Resource Safety:** Does the code check array bounds to prevent crash errors? (Yes)
+| No. | Checklist Question                                              | Result | Comment                                                                                                                                                                                                                   |
+| --- | --------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Does each method do only one specific job?                      | Yes    | Most methods have one clear purpose, such as registering players, adding matches, recording results, or displaying records.                                                                                               |
+| 2   | Are variables kept `private` to prevent unsafe external access? | Yes    | The main data fields in `Player`, `Match`, `PlayerManager`, and `TournamentManager` are private and accessed through methods.                                                                                             |
+| 3   | Is the code free of duplicate loops and hardcoded values?       | No     | The original code had repeated search logic and still has some hardcoded limits such as username length and maximum array size. This was improved by adding helper methods such as `findPlayerIndex()` and `findMatch()`. |
+| 4   | Does the program block empty or invalid inputs in all parts?    | No     | Some validation already existed, but input checking was not fully consistent in every part of the program. This was improved by using `validateRequiredInput()` and validation checks in `registerPlayer()`.              |
+| 5   | Are method and variable names clear and descriptive?            | Yes    | Names such as `registerPlayer`, `addMatch`, `recordMatchResult`, `viewAllMatches`, and `viewLeaderboard` clearly show the purpose of each method.                                                                         |
+| 6   | Does the code check array limits to prevent crash errors?       | Yes    | The code checks the player limit and match limit before adding new players or matches.                                                                                                                                    |
+
+### Code Review Result by Module
+
+| Module / Class            | Result       | Comment                                                                                                                                                                                                                     |
+| ------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Player`                  | Pass         | The class stores player information such as username, wins, and losses. Its fields are private and updated using methods.                                                                                                   |
+| `Match`                   | Pass         | The class stores match information such as match ID, player names, status, and winner. It keeps match-related logic in one place.                                                                                           |
+| `registerPlayer()`        | Pass         | The method checks empty usernames, username length, special characters, duplicate usernames, and player limit before registering a player.                                                                                  |
+| `findPlayerIndex()`       | Pass         | This helper method reduces duplicate search loops by placing player searching logic in one reusable method.                                                                                                                 |
+| `playerExists()`          | Pass         | This method reuses `findPlayerIndex()` instead of repeating player search logic.                                                                                                                                            |
+| `getPlayerAt()`           | Pass         | This method reuses `findPlayerIndex()` to return the correct player object or `null` if the player does not exist.                                                                                                          |
+| `addMatch()`              | Partial Pass | The method checks whether both players exist, whether the players are different, whether the match already exists, and whether the match list is full. However, it still depends on valid input being passed from the menu. |
+| `findMatch()`             | Pass         | This helper method reduces repeated match searching code by using one reusable method to find a match by match ID.                                                                                                          |
+| `recordMatchResult()`     | Partial Pass | The method checks invalid match ID, completed match, and invalid winner before updating scores. However, it still depends on the menu to block some empty input cases.                                                      |
+| `viewAllMatches()`        | Pass         | The method displays pending and completed matches clearly and handles the case where no matches exist.                                                                                                                      |
+| `viewLeaderboard()`       | Pass         | The method sorts players by wins and losses and displays the leaderboard clearly.                                                                                                                                           |
+| `validateRequiredInput()` | Pass         | This helper method reduces repeated empty input checks in `Main.java` and improves input validation consistency.                                                                                                            |
 
 ### Review and Refactor Log
 
-| Checklist Item | Status | Findings & Refactoring Choices |
-| --- | --- | --- |
-| **3. Data Redundancy (DRY)** | **FIXED** | **Finding:** We had duplicate `for` loops all over the place just to look up names or IDs.<br>
+| Checklist Item           | Status   | Findings and Refactoring Choices                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3. Data Redundancy (DRY) | Fixed    | The original code had repeated searching logic for players and matches. To improve this, `findPlayerIndex()` was created in `PlayerManager.java` and `findMatch()` was created in `TournamentManager.java`. These helper methods allow other methods to reuse the same search logic instead of writing similar loops repeatedly.                                                                                                                   |
+| 4. Input Sanitization    | Improved | The original input checking was not fully consistent. To improve this, `validateRequiredInput()` was added in `Main.java` to block empty input before calling the manager methods. The `registerPlayer()` method also checks empty usernames, username length, invalid characters, duplicate usernames, and player array limits. This improves input safety, although some manager methods still depend on valid input being passed from the menu. |
 
-<br>**Refactor:** Created `findPlayerIndex()` and `findMatch()`. Now we call these helpers instead of rewriting loops. |
-| **4. Input Sanitization** | **FIXED** | **Finding:** `Main.java` repeated the exact same `if (input.isEmpty())` check in four different methods.<br>
+### Refactoring Evidence
 
-<br>**Refactor:** Moved this into a single `validateRequiredInput()` method that everyone shares. |
+The screenshots below show the helper methods that were added or used to improve modularity, reduce repeated code, and improve input validation.
 
-![findPlayerIndex method screenshot](Sprint/images/findPlayerIndex.png)
-![findMatch method screenshot](Sprint/images/findMatch.png)
-![validateRequiredInput method screenshot](Sprint/images/validateRequiredInput.png)
+![findPlayerIndex helper method screenshot](Sprint/images/findPlayerIndex.png)
+
+![findMatch helper method screenshot](Sprint/images/findMatch.png)
+
+![validateRequiredInput helper method screenshot](Sprint/images/validateRequiredInput.png)
+
+### Explanation of Why the Refactoring Is Better
+
+The refactoring makes the program easier to read, test, and maintain. Before refactoring, similar searching and checking logic could appear in multiple places. This made the code longer and increased the risk of fixing one part but forgetting another part. After refactoring, player searching is handled by `findPlayerIndex()`, match searching is handled by `findMatch()`, and empty input checking is handled by `validateRequiredInput()`.
+
+This improves reuse because the same helper methods can be called by different parts of the system. It also improves cohesion because each helper method has one clear purpose. The code is now easier to update because future changes only need to be made in one method instead of many repeated sections.
 
 
 
@@ -121,28 +150,48 @@ We focused on **High Cohesion** and **Low Coupling**. `Main.java` only handles u
 
 ### Testing Approach
 
-We used **Equivalence Partitioning (EP)** to test split inputs into good categories (valid data) and bad categories (errors). We used **Boundary Value Analysis (BVA)** to test the exact character length limits (3 to 15 characters) allowed for usernames.
+We used **Equivalence Partitioning (EP)** to divide the inputs into valid and invalid groups. This helps us test whether the system accepts correct data and rejects incorrect data. We used **Boundary Value Analysis (BVA)** mainly for username length because usernames must follow a minimum and maximum length rule.
 
-#### Equivalence Partitioning (EP)
+The test data includes student last names and the last four digits of student IDs, such as `Lee3859` and `Ampah4101`.
 
-| Test ID | Module | Category | Test Data | Expected Output |
-| --- | --- | --- | --- | --- |
-| **EP-01** | `registerPlayer` | Valid Input | username="Serenity5410" | Account registered successfully. |
-| **EP-02** | `registerPlayer` | Empty String | username="   " | Error: Username cannot be empty. |
-| **EP-03** | `registerPlayer` | Special Characters | username="Gamer!" | Error: Only letters and numbers allowed. |
-| **EP-04** | `registerPlayer` | Duplicate Entry | username="Serenity5410" (twice) | Error: Username is already taken. |
-| **EP-05** | `addMatch` | Valid Setup | user1="Ali", user2="Ben" | Match scheduled. ID: M001. |
-| **EP-06** | `addMatch` | Same Player | user1="Ali", user2="Ali" | Error: Players must be different. |
-| **EP-07** | `addMatch` | Unregistered Player | user1="Ali", user2="Ghost" | Error: Player does not exist. |
+### Equivalence Partitioning (EP)
 
-#### Boundary Value Analysis (BVA)
+| Test ID   | Module              | Category                                     | Test Data                                                    | Expected Output                                                                   |
+| --------- | ------------------- | -------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| **EP-01** | `registerPlayer`    | Valid username                               | username = `"Lee3859"`                                       | Player is registered successfully.                                                |
+| **EP-02** | `registerPlayer`    | Valid username using last name and ID digits | username = `"Ampah4101"`                                     | Player is registered successfully.                                                |
+| **EP-03** | `registerPlayer`    | Empty username                               | username = `""`                                              | Error message is displayed because username cannot be empty.                      |
+| **EP-04** | `registerPlayer`    | Invalid symbol                               | username = `"Gamer!"`                                        | Error message is displayed because username can only contain letters and numbers. |
+| **EP-05** | `registerPlayer`    | Duplicate username                           | username = `"Lee3859"` registered twice                      | Error message is displayed because the username is already taken.                 |
+| **EP-06** | `playerExists`      | Existing player                              | stored username = `"Lee3859"`, search username = `"Lee3859"` | Returns `true`.                                                                   |
+| **EP-07** | `playerExists`      | Non-existing player                          | search username = `"Ghost"`                                  | Returns `false`.                                                                  |
+| **EP-08** | `addMatch`          | Valid match                                  | player1 = `"Lee3859"`, player2 = `"Ampah4101"`               | Match is scheduled successfully with match ID `M001`.                             |
+| **EP-09** | `addMatch`          | Same player selected                         | player1 = `"Lee3859"`, player2 = `"Lee3859"`                 | Error message is displayed because players must be different.                     |
+| **EP-10** | `addMatch`          | Unregistered player                          | player1 = `"Lee3859"`, player2 = `"Ghost"`                   | Error message is displayed because one or both players are not registered.        |
+| **EP-11** | `addMatch`          | Duplicate pending match                      | `Lee3859` vs `Ampah4101`, then `Ampah4101` vs `Lee3859`      | Error message is displayed because the match is already scheduled.                |
+| **EP-12** | `recordMatchResult` | Valid result                                 | matchId = `"M001"`, winner = `"Lee3859"`                     | Result is recorded. Winner gains 1 win and loser gains 1 loss.                    |
+| **EP-13** | `recordMatchResult` | Invalid match ID                             | matchId = `"M999"`, winner = `"Lee3859"`                     | Error message is displayed because the match ID is not found.                     |
+| **EP-14** | `recordMatchResult` | Winner not in match                          | matchId = `"M001"`, winner = `"Promity"`                     | Error message is displayed because the winner is not one of the match players.    |
+| **EP-15** | `recordMatchResult` | Result recorded twice                        | Record result for `M001` two times                           | Error message is displayed because the result has already been recorded.          |
+| **EP-16** | `viewAllMatches`    | No matches                                   | No match has been scheduled                                  | The system displays that there are no matches found.                              |
+| **EP-17** | `viewAllMatches`    | Match exists                                 | One pending match exists                                     | The system displays match ID, player 1, player 2, and pending status.             |
+| **EP-18** | `viewLeaderboard`   | No players                                   | No registered players                                        | The system displays that no players are registered.                               |
+| **EP-19** | `viewLeaderboard`   | Players with results                         | `Lee3859` beats `Ampah4101`                                  | The system displays the leaderboard with player names, wins, and losses.          |
+| **EP-20** | `viewLeaderboard`   | Same wins but different losses               | Player A has 2 wins 0 losses, Player B has 2 wins 1 loss     | Player A is ranked higher because they have fewer losses.                         |
 
-| Test ID | Module | Boundary Limit | Test Data | Expected Output |
-| --- | --- | --- | --- | --- |
-| **BVA-01** | `registerPlayer` | Exact Lower Limit (3 Chars) | username="Tan" | Registered successfully. |
-| **BVA-02** | `registerPlayer` | Below Lower Limit (2 Chars) | username="Ta" | Error: Must be 3–15 characters. |
-| **BVA-03** | `registerPlayer` | Exact Upper Limit (15 Chars) | username="UserFifteen1234" | Registered successfully. |
-| **BVA-04** | `registerPlayer` | Above Upper Limit (16 Chars) | username="UserSixteen12345" | Error: Must be 3–15 characters. |
+### Boundary Value Analysis (BVA)
+
+| Test ID    | Module              | Boundary Limit                          | Test Data                                           | Expected Output                                                                  |
+| ---------- | ------------------- | --------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------- |
+| **BVA-01** | `registerPlayer`    | Exact lower limit, 3 characters         | username = `"Lee"`                                  | Player is registered successfully.                                               |
+| **BVA-02** | `registerPlayer`    | Below lower limit, 2 characters         | username = `"Li"`                                   | Error message is displayed because username must be between 3 and 15 characters. |
+| **BVA-03** | `registerPlayer`    | Exact upper limit, 15 characters        | username = `"TaniaShaikh1234"`                      | Player is registered successfully.                                               |
+| **BVA-04** | `registerPlayer`    | Above upper limit, 16 characters        | username = `"TaniaShaikh12345"`                     | Error message is displayed because username must be between 3 and 15 characters. |
+| **BVA-05** | `addMatch`          | Minimum valid registered players        | 2 registered players: `"Lee3859"` and `"Ampah4101"` | Match can be scheduled successfully.                                             |
+| **BVA-06** | `addMatch`          | Below minimum players                   | Only 1 registered player: `"Lee3859"`               | Match cannot be scheduled because two different registered players are required. |
+| **BVA-07** | `recordMatchResult` | First valid match ID                    | matchId = `"M001"`, winner = `"Lee3859"`            | Result is recorded successfully.                                                 |
+| **BVA-08** | `recordMatchResult` | Invalid match ID outside existing range | matchId = `"M000"` or `"M999"`                      | Error message is displayed because the match ID is not found.                    |
+
 
 
 
@@ -174,27 +223,51 @@ White-box testing checks the paths inside our code branches (`if` statements and
 
 ### How to Run the JUnit Tests inside WSL
 
-# 1. Compile everything
-javac -cp .:lib/junit-platform-console-standalone.jar Code/*.java test/*.java
+The JUnit test file is saved inside the `Code/test/` folder as `SystemJUnitTest.java`. The test suite uses JUnit 4 and a Gradle test runner. The tests were written to check player registration, match scheduling, match result recording, leaderboard display, and match display.
 
-# 2. Run the tests
-java -jar lib/junit-platform-console-standalone.jar --class-path . --scan-class-path
+To run the test code in WSL, use the following commands:
 
-
+```bash
+cd Code/test
+chmod +x unittest
+chmod +x buildsystem/gradlew
+sh unittest
+```
 
 ### Test Results Summary Table
 
-| Test Suite Class | Tests Run | Passed | Failed | Success Rate |
-| --- | --- | --- | --- | --- |
-| `PlayerManagerTest` | 8 | 8 | 0 | 100% |
-| `TournamentManagerTest` | 7 | 7 | 0 | 100% |
-| **Total Pipeline** | **15** | **15** | **0** | **100%** |
+| Test Suite Class  | Tests Run | Passed | Failed | Success Rate |
+| ----------------- | --------- | ------ | ------ | ------------ |
+| `SystemJUnitTest` | 25        | 25     | 0      | 100%         |
+
+### Test Summary Table
+
+| Module Name         | BB: EP Design | BB: BVA Design | WB Design | EP Tests Code       | BVA Tests Run       | WB Tests Run        |
+| ------------------- | ------------- | -------------- | --------- | ------------------- | ------------------- | ------------------- |
+| `Player`            | Done          | Not done       | Done      | Implemented and run | Not implemented     | Implemented and run |
+| `registerPlayer`    | Done          | Done           | Done      | Implemented and run | Implemented and run | Implemented and run |
+| `playerExists`      | Done          | Not done       | Done      | Implemented and run | Not implemented     | Implemented and run |
+| `Match`             | Done          | Not done       | Done      | Implemented and run | Not implemented     | Implemented and run |
+| `addMatch`          | Done          | Done           | Done      | Implemented and run | Implemented and run | Implemented and run |
+| `recordMatchResult` | Done          | Done           | Done      | Implemented and run | Implemented and run | Implemented and run |
+| `viewAllMatches`    | Done          | Not done       | Not done  | Implemented and run | Not implemented     | Not implemented     |
+| `viewLeaderboard`   | Done          | Not done       | Done      | Implemented and run | Not implemented     | Implemented and run |
+
+### JUnit Test Result Screenshot
+
+![JUnit test result screenshot](Sprint/images/junit-result.png)
+
+### Discussion of Test Results
+
+All JUnit tests passed successfully. The tests covered different parts of the system, including valid input, invalid input, duplicate usernames, same-player matches, invalid match IDs, completed match results, and leaderboard ranking. This shows that the main features of the EpicArena Tournament Management System worked as expected.
+
+The tests also helped us confirm that the system handles errors without crashing. For example, invalid usernames were rejected, duplicate usernames were blocked, unregistered players could not be scheduled into matches, and match results could not be recorded twice.
 
 ### Fixes and Adjustments
 
-Our initial duplicate-username test failed because the lookup logic used `.equals()`. This allowed `"ali"` and `"Ali"` to be registered as separate players. We fixed this by changing the code to use `.equalsIgnoreCase()`. Now, case-insensitive duplicates are blocked properly, and all 15 tests pass.
+During testing, the duplicate username test showed that usernames with different letter cases could be treated as different players. For example, `"Ali"` and `"ali"` could be accepted as separate usernames if normal `.equals()` comparison was used. This was fixed by using `.equalsIgnoreCase()` in the player searching logic.
 
-*(Note: Paste your terminal JUnit success screenshot here!)*
+Some tests also required checking match data without directly accessing private fields. To support this while still keeping encapsulation, getter methods such as `getMatchCount()` and `getMatchAt()` were added to `TournamentManager`. This allowed the test cases to check match results properly while keeping the match array private.
 
 
 
@@ -204,11 +277,9 @@ Our initial duplicate-username test failed because the lookup logic used `.equal
 
 We used Git to collaborate safely. Our production code stayed safe on the `Main` branch. Every team member created separate feature branches (like `feature/player-registration`) to do their work. Once local code passed testing, we used Pull Requests to merge them back into `Main`.
 
-### Git Commit History
-![Terminal screenshot of git log showing recent commits](images/git-history.png)
+![Terminal screenshot of git log showing recent commits](Sprint/images/git-history.png)
 
-### Git Branch Structure
-![Terminal screenshot of git branch graph showing feature branches and merges](images/git-branches.png)
+![Terminal screenshot of git branch graph showing feature branches and merges](Sprint/images/git-branches.png)
 
 
 
