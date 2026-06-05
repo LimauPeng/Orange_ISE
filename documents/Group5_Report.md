@@ -3,13 +3,13 @@
 
 ## Section A: Cover Page
 
-* **Assessment Name:** CMDP2061 - Intermediate Software Engineering (ISE) Final Project
+* **Assessment Name:** CMDP2061 - Introduction to Software Engineering (ISE) Final Project
 * **Group Name:** Group 5
 * **Group Members & Student IDs:**
-* Serenity (700054101) - *Leader, Match.java, testing, debugging, documentation*
-* Tania (700048719) - *JUnit test cases, documentation*
-* Ruoyi (700053859) - *PlayerManager.java & TournamentManager.java code, documentation*
-* Meimei (700053596) - *Main.java & Player.java code, debugging, documentation*
+* Serenity Tenang Stanly Ampah (700054101) - *Leader, Match.java, testing, debugging, documentation*
+* Tania Badar Shaikh (700048719) - *JUnit test cases, documentation*
+* Lee Ruo Yi (700053859) - *PlayerManager.java & TournamentManager.java code, documentation*
+* Yek Mei Mei (700053596) - *Main.java & Player.java code, debugging, documentation*
 
 
 
@@ -76,6 +76,13 @@ The system splits tasks across four core classes (`Player`, `Match`, `PlayerMana
 * **Outputs:** Prints a formatted text table of rankings directly to the screen.
 * **Assumptions:** If two players have identical stats, their order depends on who registered first.
 
+#### Module 7: `viewAllMatches`
+
+* **Purpose:** Displays all scheduled and completed matches.
+* **Inputs:** The match list stored inside `TournamentManager`.
+* **Outputs:** Prints a formatted table showing match ID, player 1, player 2, and status.
+* **Assumptions:** The system already stores match records in the match array/list.
+
 
 
 ## Section D: Modularity
@@ -104,7 +111,9 @@ We focused on **High Cohesion** and **Low Coupling**. `Main.java` only handles u
 
 <br>**Refactor:** Moved this into a single `validateRequiredInput()` method that everyone shares. |
 
-*(Note: Paste your screenshots of your refactored Java files here!)*
+![findPlayerIndex method screenshot](Sprint/images/findPlayerIndex.png)
+![findMatch method screenshot](Sprint/images/findMatch.png)
+![validateRequiredInput method screenshot](Sprint/images/validateRequiredInput.png)
 
 
 
