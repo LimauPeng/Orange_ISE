@@ -1,81 +1,234 @@
-# 5. Modularity
+# EpicArena Tournament Management System: Final Project Report
 
-### 5.1 Task A & Task B (Step 5): Final Revised Module Descriptions
-The system architecture is decoupled into four highly cohesive classes (`Player`, `Match`, `PlayerManager`, and `TournamentManager`) alongside a single interaction boundary controller (`Main`). Below are the finalized module descriptions representing the production state of the codebase.
+
+## Section A: Cover Page
+
+* **Assessment Name:** CMDP2061 - Intermediate Software Engineering (ISE) Final Project
+* **Group Name:** Group 5
+* **Group Members & Student IDs:**
+* Serenity (700054101) - *Leader, Match.java, testing, debugging, documentation*
+* Tania (7000XXXXX) - *JUnit test cases, documentation*
+* Rouyi (7000XXXXX) - *PlayerManager.java & TournamentManager.java code, documentation*
+* Meimei (7000XXXXX) - *Main.java & Player.java code, debugging, documentation*
+
+
+
+## Section B: Introduction
+
+EpicArena is a command-line Java application built to manage esports tournaments. It allows users to register players, schedule matches, record scores, and view a live leaderboard.
+
+### Tools Used
+
+* **OS/Environment:** WSL (Ubuntu 24.04 LTS)
+* **Language:** Java (OpenJDK 21)
+* **Testing:** JUnit 5 Standalone Console Engine
+* **Version Control:** Git & GitHub
+
+### Key Learnings
+
+We learned how to clean up duplicate code using the DRY (Don't Repeat Yourself) principle, how to use JUnit to catch edge-case bugs before they cause crashes, and how to use Git branches to collaborate without breaking each other's work.
+
+
+
+## Section C: Module Descriptions
+
+The system splits tasks across four core classes (`Player`, `Match`, `PlayerManager`, `TournamentManager`) and a controller (`Main`).
 
 #### Module 1: `registerPlayer`
-* **Module Name:** `registerPlayer`
-* **Purpose:** Validates formatting boundaries for a new player entry and appends them to the storage tracking array if unique.
-* **Inputs:** `username` (String, via method Parameter sourced from keyboard input in `Main`).
-* **Outputs:** Returns a `boolean` (true if added successfully, false if validation fails). Prints success or specific error status to the screen.
-* **Assumptions:** The input string has already been trimmed of trailing or leading external white spaces before format scanning begins.
+
+* **Purpose:** Checks if a username is valid and unique, then saves it.
+* **Inputs:** `username` (String from user input)
+* **Outputs:** `boolean` (true if successful, false if it fails). Prints success or error message.
+* **Assumptions:** Spaces at the start and end of the input are removed beforehand.
 
 #### Module 2: `findPlayerIndex` *(Refactored Helper)*
-* **Module Name:** `findPlayerIndex`
-* **Purpose:** Runs a case-insensitive linear search through the registered player array to locate a player's physical storage index.
-* **Inputs:** `username` (String, via method Parameter).
-* **Outputs:** Returns an `int` representing the array index location if found; returns `-1` if the player does not exist.
-* **Assumptions:** The internal player tracking count variable (`playerCount`) accurately represents the true occupied bounds of the array.
+
+* **Purpose:** Searches the player array to find where a specific player is stored.
+* **Inputs:** `username` (String)
+* **Outputs:** `int` (the array index if found, or `-1` if the player doesn't exist).
+* **Assumptions:** The system tracks the exact number of players registered.
 
 #### Module 3: `addMatch`
-* **Module Name:** `addMatch`
-* **Purpose:** Verifies competitor conditions (existence, non-identity, and non-duplication) and schedules a new tournament fixture with a zero-padded match ID.
-* **Inputs:** `playerManager` (PlayerManager reference object parameter), `username1` (String parameter), `username2` (String parameter).
-* **Outputs:** Returns a `boolean` (true if scheduled, false if blocked). Prints status statements and generated Match IDs to the screen.
-* **Assumptions:** The underlying `Match` array has a fixed capacity bound of 100 entries.
+
+* **Purpose:** Creates a new match fixture with a unique ID after checking that both players exist.
+* **Inputs:** `playerManager` object, `username1` (String), `username2` (String)
+* **Outputs:** `boolean` (true if scheduled, false if blocked). Prints the generated Match ID.
+* **Assumptions:** The tournament can hold a maximum of 100 matches.
 
 #### Module 4: `findMatch` *(Refactored Helper)*
-* **Module Name:** `findMatch`
-* **Purpose:** Centralizes lookup mechanics by scanning the tournament database for a matching text ID string.
-* **Inputs:** `matchId` (String, via method Parameter).
-* **Outputs:** Returns a `Match` object reference if located; returns `null` if the ID is missing.
-* **Assumptions:** Match IDs follow a predictable sequential alphanumeric format starting with "M".
+
+* **Purpose:** Looks up a match using its unique text ID.
+* **Inputs:** `matchId` (String)
+* **Outputs:** `Match` object (returns the match if found, or `null` if missing).
+* **Assumptions:** All match IDs start with the letter "M" (e.g., M001).
 
 #### Module 5: `recordMatchResult`
-* **Module Name:** `recordMatchResult`
-* **Purpose:** Processes the outcome of an ongoing match by marking its status completed, determining the loser, and updating player record statistics.
-* **Inputs:** `playerManager` (PlayerManager object parameter), `matchId` (String parameter), `winnerUsername` (String parameter).
-* **Outputs:** Returns a `boolean` (true if database variables successfully increment, false if an error occurs). Prints confirmation to screen.
-* **Assumptions:** The incoming winner username string matches the exact case-insensitive spelling of one of the two original participants.
+
+* **Purpose:** Sets a match as complete, picks the winner, and updates player win/loss records.
+* **Inputs:** `playerManager` object, `matchId` (String), `winnerUsername` (String)
+* **Outputs:** `boolean` (true if successfully updated, false if error).
+* **Assumptions:** The winner's name must match one of the two players who played in that match.
 
 #### Module 6: `viewLeaderboard`
-* **Module Name:** `viewLeaderboard`
-* **Purpose:** Clones active player references, sorts them descending by wins (with an ascending loss tie-breaker), and displays a ranked tournament table.
-* **Inputs:** `playerManager` (PlayerManager reference object parameter).
-* **Outputs:** Prints a formatted ASCII text table displaying rankings, wins, and losses directly to the screen.
-* **Assumptions:** If two players share identical win and loss metrics, their relative ordering defaults safely to their initial registration positions.
 
----
+* **Purpose:** Sorts players by total wins (highest first) and displays a ranked leaderboard table.
+* **Inputs:** `playerManager` object
+* **Outputs:** Prints a formatted text table of rankings directly to the screen.
+* **Assumptions:** If two players have identical stats, their order depends on who registered first.
 
-### 5.2 Task B: Implement, Review, and Refactor
 
-#### Step 2: Explanation of Modularity Principles
-Our group applied defensive modular design principles by emphasizing **High Cohesion** and **Low Coupling**. Instead of creating a monolithic structure inside `Main.java`, the program is decoupled into logical tiers. `Main.java` acts strictly as an I/O interaction boundary, handling user input formatting and switch menus. It completely delegates data state operations to `PlayerManager` and `TournamentManager`. 
 
-Each method is designed to perform a single atomic task (for instance, `generateMatchId` only handles string generation, while `addMatch` handles validation rules). We completely eliminated structural coupling between management classes by passing objects as reference parameters (`PlayerManager playerManager`) instead of exposing raw internal arrays globally. This ensures data encapsulation is maintained; if our storage mechanism scales up from local arrays to an external database down the line, the user interface code will require zero changes.
+## Section D: Modularity
 
-#### Step 3: Create a Code Review Checklist
-The following checklist was constructed based on Topic 8 Modularity guidelines to evaluate our implementation before final integration testing:
+### Explanation of Modularity Principles
 
-1. **Single Responsibility:** Does each method focus exclusively on executing one single, specific logical task? (Yes/No)
-2. **Encapsulation:** Are class state variables declared with `private` visibility modifiers to prevent unsafe external access? (Yes/No)
-3. **Data Redundancy (DRY):** Is the code free of duplicate iteration loops or hardcoded values across modules? (Yes/No)
-4. **Input Sanitization:** Does the system guard against bad inputs (empty parameters, numerical crashes, mismatched string cases)? (Yes/No)
-5. **Identifier Clarity:** Are all class, method, and variable names semantic, explicit, and self-documenting? (Yes/No)
-6. **Resource Safety:** Are array size allocations bound-checked to prevent runtime exceptions (`ArrayIndexOutOfBoundsException`)? (Yes/No)
+We focused on **High Cohesion** and **Low Coupling**. `Main.java` only handles user menus and screen prints. It hands off all data storage and math to `PlayerManager` and `TournamentManager`. Each method does exactly one job. Classes communicate by passing objects as parameters rather than using global variables. This keeps the code clean and easy to update later.
 
----
+### Code Review Checklist
 
-#### Step 4: Review and Refactor Log
-We evaluated our initial draft against our checklist and performed critical refactoring to address identified structural duplication. 
+1. **Single Responsibility:** Does each method do only one specific job? (Yes)
+2. **Encapsulation:** Are variables kept `private` to prevent unsafe external access? (Yes)
+3. **Data Redundancy (DRY):** Is the code free of duplicate loops and hardcoded values? (Yes)
+4. **Input Sanitization:** Does the program block empty or invalid inputs? (Yes)
+5. **Identifier Clarity:** Are names clear and descriptive? (Yes)
+6. **Resource Safety:** Does the code check array bounds to prevent crash errors? (Yes)
 
-| Checklist Item | Status | Initial Assessment Findings & Refactoring Choices |
-| :--- | :--- | :--- |
-| **1. Single Responsibility** | **PASS** | Every method successfully isolates its focus. Validation and data transformations happen separately. |
-| **2. Encapsulation** | **PASS** | Variables like `players`, `matches`, `wins`, and `losses` are strictly `private`. Inter-class data flows occur via public getters and setters. |
-| **3. Data Redundancy (DRY)** | **FAIL ➔ PASS** | **Finding:** `PlayerManager` and `TournamentManager` both had duplicate loop constructs written out manually to locate items by names/IDs.<br>**Refactor:** Extracted the private helper utilities `findPlayerIndex()` and `findMatch()`. Reused these across registration checks, duplication checks, and scoring validations to eliminate duplicate blocks. |
-| **4. Input Sanitization** | **FAIL ➔ PASS** | **Finding:** `Main.java` was using repeated `if (username.isEmpty())` error blocks inside every handling method, creating duplicate lines. `PlayerManager` had redundant space checks separate from character checks.<br>**Refactor:** Built a generic `validateRequiredInput()` utility method in `Main` to handle emptiness checks uniformly. Combined the space and symbol checks in `PlayerManager` into a single regex string match pass (`[!username.matches("[a-zA-Z0-9]+")]`). |
-| **5. Identifier Clarity** | **PASS** | Variable structures explicitly self-document their purpose (e.g., changing general indices to `playerCount`, `nextMatchNumber`, `player1Username`). |
-| **6. Resource Safety** | **PASS** | Explicit size evaluations (`playerCount >= players.length` and `matchCount >= matches.length`) safely abort execution before array capacities blow out. |
+### Review and Refactor Log
 
-**Refactoring Rationale:** By replacing the individual loop states with dedicated `find` helpers, we consolidated code maintenance into single locations. If a search rule changes (like making match ID lookups case-sensitive), we only have to edit one block instead of three different files. Furthermore, simplifying conditional blocks directly reduced our program's cyclomatic complexity. This allows cleaner white-box branch coverage testing tracks with fewer test data permutations, ensuring high stability.
+| Checklist Item | Status | Findings & Refactoring Choices |
+| --- | --- | --- |
+| **3. Data Redundancy (DRY)** | **FIXED** | **Finding:** We had duplicate `for` loops all over the place just to look up names or IDs.<br>
+
+<br>**Refactor:** Created `findPlayerIndex()` and `findMatch()`. Now we call these helpers instead of rewriting loops. |
+| **4. Input Sanitization** | **FIXED** | **Finding:** `Main.java` repeated the exact same `if (input.isEmpty())` check in four different methods.<br>
+
+<br>**Refactor:** Moved this into a single `validateRequiredInput()` method that everyone shares. |
+
+*(Note: Paste your screenshots of your refactored Java files here!)*
+
+
+
+## Section E: Black-Box Test Cases
+
+### Testing Approach
+
+We used **Equivalence Partitioning (EP)** to test split inputs into good categories (valid data) and bad categories (errors). We used **Boundary Value Analysis (BVA)** to test the exact character length limits (3 to 15 characters) allowed for usernames.
+
+#### Equivalence Partitioning (EP)
+
+| Test ID | Module | Category | Test Data | Expected Output |
+| --- | --- | --- | --- | --- |
+| **EP-01** | `registerPlayer` | Valid Input | username="Serenity5410" | Account registered successfully. |
+| **EP-02** | `registerPlayer` | Empty String | username="   " | Error: Username cannot be empty. |
+| **EP-03** | `registerPlayer` | Special Characters | username="Gamer!" | Error: Only letters and numbers allowed. |
+| **EP-04** | `registerPlayer` | Duplicate Entry | username="Serenity5410" (twice) | Error: Username is already taken. |
+| **EP-05** | `addMatch` | Valid Setup | user1="Ali", user2="Ben" | Match scheduled. ID: M001. |
+| **EP-06** | `addMatch` | Same Player | user1="Ali", user2="Ali" | Error: Players must be different. |
+| **EP-07** | `addMatch` | Unregistered Player | user1="Ali", user2="Ghost" | Error: Player does not exist. |
+
+#### Boundary Value Analysis (BVA)
+
+| Test ID | Module | Boundary Limit | Test Data | Expected Output |
+| --- | --- | --- | --- | --- |
+| **BVA-01** | `registerPlayer` | Exact Lower Limit (3 Chars) | username="Tan" | Registered successfully. |
+| **BVA-02** | `registerPlayer` | Below Lower Limit (2 Chars) | username="Ta" | Error: Must be 3–15 characters. |
+| **BVA-03** | `registerPlayer` | Exact Upper Limit (15 Chars) | username="UserFifteen1234" | Registered successfully. |
+| **BVA-04** | `registerPlayer` | Above Upper Limit (16 Chars) | username="UserSixteen12345" | Error: Must be 3–15 characters. |
+
+
+
+## Section F: White-Box Test Cases
+
+### Testing Approach
+
+White-box testing checks the paths inside our code branches (`if` statements and loops). We mapped out the paths for `findPlayerIndex` and `recordMatchResult` to ensure every line of code gets tested at least once.
+
+#### Modules Selected
+
+1. **`findPlayerIndex`**: Path 1 (Null/Empty input), Path 2 (Match found in loop), Path 3 (Loop finishes with no match).
+2. **`recordMatchResult`**: Path 1 (Match ID not found), Path 2 (Match already completed), Path 3 (Winner name doesn't match participants), Path 4 (Success path updates stats).
+
+#### White-Box Test Cases Table
+
+| Test ID | Module | Path Covered | Test Data | Expected Output |
+| --- | --- | --- | --- | --- |
+| **WB-01** | `findPlayerIndex` | Path 1: Null check | username=null | Returns `-1` |
+| **WB-02** | `findPlayerIndex` | Path 2: Match found | username="ali" (Stored: "Ali") | Returns index position (`0`) |
+| **WB-03** | `findPlayerIndex` | Path 3: No match | username="Ghost" | Returns `-1` |
+| **WB-04** | `recordMatchResult` | Path 1: Bad Match ID | matchId="M999", winner="Ali" | Error: Match ID not found. |
+| **WB-05** | `recordMatchResult` | Path 2: Already done | matchId="M001" (Finished), winner="Ali" | Error: Results already recorded. |
+| **WB-06** | `recordMatchResult` | Path 3: Wrong player | matchId="M001", winner="Charlie" | Error: Player not in match. |
+| **WB-07** | `recordMatchResult` | Path 4: Success path | matchId="M001", winner="Ali" | Returns true, updates score stats. |
+
+
+## Section G: Test Implementation
+
+### How to Run the JUnit Tests inside WSL
+
+# 1. Compile everything
+javac -cp .:lib/junit-platform-console-standalone.jar Code/*.java test/*.java
+
+# 2. Run the tests
+java -jar lib/junit-platform-console-standalone.jar --class-path . --scan-class-path
+
+
+
+### Test Results Summary Table
+
+| Test Suite Class | Tests Run | Passed | Failed | Success Rate |
+| --- | --- | --- | --- | --- |
+| `PlayerManagerTest` | 8 | 8 | 0 | 100% |
+| `TournamentManagerTest` | 7 | 7 | 0 | 100% |
+| **Total Pipeline** | **15** | **15** | **0** | **100%** |
+
+### Fixes and Adjustments
+
+Our initial duplicate-username test failed because the lookup logic used `.equals()`. This allowed `"ali"` and `"Ali"` to be registered as separate players. We fixed this by changing the code to use `.equalsIgnoreCase()`. Now, case-insensitive duplicates are blocked properly, and all 15 tests pass.
+
+*(Note: Paste your terminal JUnit success screenshot here!)*
+
+
+
+## Section H: Version Control
+
+### Version Control Strategy
+
+We used Git to collaborate safely. Our production code stayed safe on the `Main` branch. Every team member created separate feature branches (like `feature/player-registration`) to do their work. Once local code passed testing, we used Pull Requests to merge them back into `Main`.
+
+### Git Commit History
+![Terminal screenshot of git log showing recent commits](images/git-history.png)
+
+### Git Branch Structure
+![Terminal screenshot of git branch graph showing feature branches and merges](images/git-branches.png)
+
+
+
+## Section I: Ethics and Professionalism
+
+### 7.1 Task A: Ethical Issues
+
+1. **Flawed Leaderboards:** If a sorting bug shows the wrong winner during a real-cash prize tournament, the real winner loses money. This opens EpicArena up to lawsuits.
+2. **No Security Logs:** The app doesn't log administrative changes. A corrupt tournament organizer could manually change win/loss numbers to steal prize pools with no trail left behind.
+3. **Hardcoded Array Limits:** The app crashes at 101 entries due to static arrays (max 100). If the system crashes during a live, high-stakes final, sponsors and players lose money immediately.
+
+### 7.2 Task B: Applying Guidelines (IEEE-CS Code of Ethics)
+
+1. **Principle 1.03 & 3.03 (Public Interest & Product Standards):** We must refactor our code to use dynamic lists (`ArrayList`) instead of fixed arrays to prevent system crashes. Code must pass automated testing before deployment to protect user investments.
+2. **Principle 2.06 & 6.01 (Honesty & Profession Integrity):** We must build an automated, un-editable action log file. Every time an admin registers a score or changing ranking stats, it must save an entry showing who did it. This keeps the tournament platform fair and honest.
+
+
+
+## Section J: Reflection
+
+### Project Experience Reflection
+
+* **What Went Well:** Splitting the menu code from the data processing code worked great. It let us work on different files at the same time without breaking each other's work once we finally started coding.
+* **Challenges & Resolution:** Our main challenge was **time constraints and schedule management**. Balancing this project alongside other heavy university modules made it hard to find time to meet up. We fixed this by moving away from live meetings and using a shared WhatsApp group instead to leave quick updates, alongside GitHub to assign clear, independent tasks.
+* **Lessons Learned:** We learned that planning code structure early saves time later. Making shared helper methods meant we didn't have to waste time fixing duplicate bugs in different places.
+* **Future Improvements:** Next time, we would set our own internal deadlines 3 days before the actual due date to give ourselves a safety buffer.
+
+### Initial vs. Final Sprint Plan Comparison
+
+Our initial plan was to spread the work evenly across all three sprints. In reality, **Sprint 1 and Sprint 2 ended up being mostly planning and setup, meaning very little actual code was completed early on**.
+
+Because of this delay, the vast majority of our implementation, debugging, and JUnit testing got pushed into a high-pressure **Sprint 3**. To manage this bottleneck, we had to heavily re-prioritize our tasks and work intensely over weekends to get the features working and integrated together on time. This experience taught us that initial planning is rarely perfect, and leaving the bulk of execution for the final sprint removes any safety buffers for unexpected bugs.
