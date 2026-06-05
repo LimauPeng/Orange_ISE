@@ -1,5 +1,3 @@
-package Code;
-
 /*
  * SystemJUnitTest.java
  *
