@@ -25,7 +25,7 @@ The goal of Sprint 2 is to finish the system design, plan out the code modules, 
 | **SP2-01** | Review and fix module descriptions | All members | 3 hrs |
 | **SP2-02** | Setup GitHub repository and branch strategy | Serenity | 2 hrs |
 | **SP2-03** | Plan black-box and white-box test cases | Tania | 3 hrs |
-| **SP2-04** | Draft player registration module logic | Rouyi | 4 hrs |
+| **SP2-04** | Draft player registration module logic | Ruoyi | 4 hrs |
 | **SP2-05** | Draft match scheduling module logic | Meimei | 4 hrs |
 | **SP2-06** | Setup JUnit testing folder structure | Serenity | 2 hrs |
 | **SP2-07** | Update product backlog and Kanban board | Serenity | 2 hrs |

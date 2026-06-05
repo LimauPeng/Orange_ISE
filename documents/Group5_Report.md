@@ -7,9 +7,9 @@
 * **Group Name:** Group 5
 * **Group Members & Student IDs:**
 * Serenity (700054101) - *Leader, Match.java, testing, debugging, documentation*
-* Tania (7000XXXXX) - *JUnit test cases, documentation*
-* Rouyi (7000XXXXX) - *PlayerManager.java & TournamentManager.java code, documentation*
-* Meimei (7000XXXXX) - *Main.java & Player.java code, debugging, documentation*
+* Tania (700048719) - *JUnit test cases, documentation*
+* Ruoyi (700053859) - *PlayerManager.java & TournamentManager.java code, documentation*
+* Meimei (700053596) - *Main.java & Player.java code, debugging, documentation*
 
 
 
