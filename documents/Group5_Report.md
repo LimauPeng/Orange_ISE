@@ -89,31 +89,60 @@ The system splits tasks across four core classes (`Player`, `Match`, `PlayerMana
 
 ### Explanation of Modularity Principles
 
-We focused on **High Cohesion** and **Low Coupling**. `Main.java` only handles user menus and screen prints. It hands off all data storage and math to `PlayerManager` and `TournamentManager`. Each method does exactly one job. Classes communicate by passing objects as parameters rather than using global variables. This keeps the code clean and easy to update later.
+Our system applies modularity by separating the program into different classes with clear responsibilities. `Main.java` handles the menu, user input, and screen interaction. `PlayerManager.java` manages player registration, player searching, and leaderboard display. `TournamentManager.java` manages match scheduling, match searching, match results, and match display. `Player.java` stores player details, while `Match.java` stores match details.
+
+This structure improves **high cohesion** because each class focuses on one main area of responsibility. It also improves **low coupling** because the classes communicate through method calls and parameters instead of directly changing each other's internal data. Most fields are kept private, so the data is protected and updated through methods. Helper methods such as `findPlayerIndex()`, `findMatch()`, and `validateRequiredInput()` were also used to reduce repeated code and make the program easier to maintain.
 
 ### Code Review Checklist
 
-1. **Single Responsibility:** Does each method do only one specific job? (Yes)
-2. **Encapsulation:** Are variables kept `private` to prevent unsafe external access? (Yes)
-3. **Data Redundancy (DRY):** Is the code free of duplicate loops and hardcoded values? (Yes)
-4. **Input Sanitization:** Does the program block empty or invalid inputs? (Yes)
-5. **Identifier Clarity:** Are names clear and descriptive? (Yes)
-6. **Resource Safety:** Does the code check array bounds to prevent crash errors? (Yes)
+| No. | Checklist Question                                              | Result | Comment                                                                                                                                                                                                                   |
+| --- | --------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Does each method do only one specific job?                      | Yes    | Most methods have one clear purpose, such as registering players, adding matches, recording results, or displaying records.                                                                                               |
+| 2   | Are variables kept `private` to prevent unsafe external access? | Yes    | The main data fields in `Player`, `Match`, `PlayerManager`, and `TournamentManager` are private and accessed through methods.                                                                                             |
+| 3   | Is the code free of duplicate loops and hardcoded values?       | No     | The original code had repeated search logic and still has some hardcoded limits such as username length and maximum array size. This was improved by adding helper methods such as `findPlayerIndex()` and `findMatch()`. |
+| 4   | Does the program block empty or invalid inputs in all parts?    | No     | Some validation already existed, but input checking was not fully consistent in every part of the program. This was improved by using `validateRequiredInput()` and validation checks in `registerPlayer()`.              |
+| 5   | Are method and variable names clear and descriptive?            | Yes    | Names such as `registerPlayer`, `addMatch`, `recordMatchResult`, `viewAllMatches`, and `viewLeaderboard` clearly show the purpose of each method.                                                                         |
+| 6   | Does the code check array limits to prevent crash errors?       | Yes    | The code checks the player limit and match limit before adding new players or matches.                                                                                                                                    |
+
+### Code Review Result by Module
+
+| Module / Class            | Result       | Comment                                                                                                                                                                                                                     |
+| ------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Player`                  | Pass         | The class stores player information such as username, wins, and losses. Its fields are private and updated using methods.                                                                                                   |
+| `Match`                   | Pass         | The class stores match information such as match ID, player names, status, and winner. It keeps match-related logic in one place.                                                                                           |
+| `registerPlayer()`        | Pass         | The method checks empty usernames, username length, special characters, duplicate usernames, and player limit before registering a player.                                                                                  |
+| `findPlayerIndex()`       | Pass         | This helper method reduces duplicate search loops by placing player searching logic in one reusable method.                                                                                                                 |
+| `playerExists()`          | Pass         | This method reuses `findPlayerIndex()` instead of repeating player search logic.                                                                                                                                            |
+| `getPlayerAt()`           | Pass         | This method reuses `findPlayerIndex()` to return the correct player object or `null` if the player does not exist.                                                                                                          |
+| `addMatch()`              | Partial Pass | The method checks whether both players exist, whether the players are different, whether the match already exists, and whether the match list is full. However, it still depends on valid input being passed from the menu. |
+| `findMatch()`             | Pass         | This helper method reduces repeated match searching code by using one reusable method to find a match by match ID.                                                                                                          |
+| `recordMatchResult()`     | Partial Pass | The method checks invalid match ID, completed match, and invalid winner before updating scores. However, it still depends on the menu to block some empty input cases.                                                      |
+| `viewAllMatches()`        | Pass         | The method displays pending and completed matches clearly and handles the case where no matches exist.                                                                                                                      |
+| `viewLeaderboard()`       | Pass         | The method sorts players by wins and losses and displays the leaderboard clearly.                                                                                                                                           |
+| `validateRequiredInput()` | Pass         | This helper method reduces repeated empty input checks in `Main.java` and improves input validation consistency.                                                                                                            |
 
 ### Review and Refactor Log
 
-| Checklist Item | Status | Findings & Refactoring Choices |
-| --- | --- | --- |
-| **3. Data Redundancy (DRY)** | **FIXED** | **Finding:** We had duplicate `for` loops all over the place just to look up names or IDs.<br>
+| Checklist Item           | Status   | Findings and Refactoring Choices                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3. Data Redundancy (DRY) | Fixed    | The original code had repeated searching logic for players and matches. To improve this, `findPlayerIndex()` was created in `PlayerManager.java` and `findMatch()` was created in `TournamentManager.java`. These helper methods allow other methods to reuse the same search logic instead of writing similar loops repeatedly.                                                                                                                   |
+| 4. Input Sanitization    | Improved | The original input checking was not fully consistent. To improve this, `validateRequiredInput()` was added in `Main.java` to block empty input before calling the manager methods. The `registerPlayer()` method also checks empty usernames, username length, invalid characters, duplicate usernames, and player array limits. This improves input safety, although some manager methods still depend on valid input being passed from the menu. |
 
-<br>**Refactor:** Created `findPlayerIndex()` and `findMatch()`. Now we call these helpers instead of rewriting loops. |
-| **4. Input Sanitization** | **FIXED** | **Finding:** `Main.java` repeated the exact same `if (input.isEmpty())` check in four different methods.<br>
+### Refactoring Evidence
 
-<br>**Refactor:** Moved this into a single `validateRequiredInput()` method that everyone shares. |
+The screenshots below show the helper methods that were added or used to improve modularity, reduce repeated code, and improve input validation.
 
-![findPlayerIndex method screenshot](Sprint/images/findPlayerIndex.png)
-![findMatch method screenshot](Sprint/images/findMatch.png)
-![validateRequiredInput method screenshot](Sprint/images/validateRequiredInput.png)
+![findPlayerIndex helper method screenshot](Sprint/images/findPlayerIndex.png)
+
+![findMatch helper method screenshot](Sprint/images/findMatch.png)
+
+![validateRequiredInput helper method screenshot](Sprint/images/validateRequiredInput.png)
+
+### Explanation of Why the Refactoring Is Better
+
+The refactoring makes the program easier to read, test, and maintain. Before refactoring, similar searching and checking logic could appear in multiple places. This made the code longer and increased the risk of fixing one part but forgetting another part. After refactoring, player searching is handled by `findPlayerIndex()`, match searching is handled by `findMatch()`, and empty input checking is handled by `validateRequiredInput()`.
+
+This improves reuse because the same helper methods can be called by different parts of the system. It also improves cohesion because each helper method has one clear purpose. The code is now easier to update because future changes only need to be made in one method instead of many repeated sections.
 
 
 
