@@ -24,8 +24,8 @@ Because no production code was written in previous sprints, the goal of Sprint 3
 | --- | --- | --- | --- | --- |
 | **SP3-01** | `feature/player-registration` | Code player registration features | Tania | 5 hrs |
 | **SP3-02** | `feature/match-scheduling` | Code match scheduling features | Tania | 5 hrs |
-| **SP3-03** | `feature/match-results` | Code match scoring features | Rouyi | 4 hrs |
-| **SP3-04** | `feature/leaderboard` | Code leaderboard sorting logic | Rouyi | 4 hrs |
+| **SP3-03** | `feature/match-results` | Code match scoring features | Ruoyi | 4 hrs |
+| **SP3-04** | `feature/leaderboard` | Code leaderboard sorting logic | Ruoyi | 4 hrs |
 | **SP3-05** | `feature/view-matches` | Code match history displays | Meimei | 4 hrs |
 | **SP3-06** | `feature/error-handling` | Code input validation checks | Meimei | 3 hrs |
 | **SP3-07** | `testing/player-tests` | Write JUnit tests for players | Serenity | 4 hrs |

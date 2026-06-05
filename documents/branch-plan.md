@@ -21,8 +21,8 @@ This document explains the branch strategy used for the EpicArena Tournament Man
 |-------------|---------|-------------------|
 | feature/player-registration | Register player feature | Tania |
 | feature/match-scheduling | Schedule matches feature | Tania |
-| feature/match-results | Record match results | Rouyi |
-| feature/leaderboard | Leaderboard display and sorting | Rouyi |
+| feature/match-results | Record match results | Ruoyi |
+| feature/leaderboard | Leaderboard display and sorting | Ruoyi |
 | feature/view-matches | Display all matches | Meimei |
 | feature/error-handling | Handle invalid input and errors | Meimei |
 
