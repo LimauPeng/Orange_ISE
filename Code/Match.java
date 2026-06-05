@@ -1,4 +1,3 @@
-package Code;
 
 public class Match {
     private String matchId;

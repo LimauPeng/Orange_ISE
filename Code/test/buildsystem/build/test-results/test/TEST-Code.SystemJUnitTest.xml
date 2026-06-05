@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Code.SystemJUnitTest" tests="25" skipped="0" failures="0" errors="0" timestamp="2026-06-05T07:11:14" hostname="P2-10310" time="0.032">
+  <properties/>
+  <testcase name="testMatchCreation" classname="Code.SystemJUnitTest" time="0.004"/>
+  <testcase name="testRecordMatchResultSuccessfully" classname="Code.SystemJUnitTest" time="0.007"/>
+  <testcase name="testSamePlayersSameOrder" classname="Code.SystemJUnitTest" time="0.001"/>
+  <testcase name="testSamePlayersReverseOrder" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testRejectEmptyUsername" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testViewLeaderboardOutput" classname="Code.SystemJUnitTest" time="0.003"/>
+  <testcase name="testRejectUsernameTooLong" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testRegisterMaximumLengthUsername" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testPlayerExistsCaseInsensitive" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testRejectUsernameWithSymbol" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testRegisterValidPlayer" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testRejectSamePlayerMatch" classname="Code.SystemJUnitTest" time="0.001"/>
+  <testcase name="testRejectInvalidMatchId" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testRegisterMinimumLengthUsername" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testIncrementWinsAndLosses" classname="Code.SystemJUnitTest" time="0.001"/>
+  <testcase name="testRejectDuplicatePlayer" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testRejectUsernameTooShort" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testAddMatchSuccessfully" classname="Code.SystemJUnitTest" time="0.001"/>
+  <testcase name="testRejectInvalidWinner" classname="Code.SystemJUnitTest" time="0.006"/>
+  <testcase name="testRejectRecordingResultTwice" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testPlayerCreation" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testRejectDuplicatePendingMatch" classname="Code.SystemJUnitTest" time="0.0"/>
+  <testcase name="testRejectUnregisteredPlayerMatch" classname="Code.SystemJUnitTest" time="0.001"/>
+  <testcase name="testViewAllMatchesOutput" classname="Code.SystemJUnitTest" time="0.001"/>
+  <testcase name="testCompleteMatch" classname="Code.SystemJUnitTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

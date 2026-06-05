@@ -1,10 +1,4 @@
 package Code;
-<<<<<<< HEAD
-import org.junit.*;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
-import static org.junit.Assert.*;
-=======
 
 /*
  * SystemJUnitTest.java
@@ -26,7 +20,6 @@ import static org.junit.Assert.*;
  * - assertEquals, assertTrue, assertFalse
  * - ByteArrayOutputStream for output testing
  */
->>>>>>> f0a9a3652f230f13bc630bcd459d9a025beb3097
 
 import org.junit.*;
 import org.junit.runner.RunWith;
@@ -527,42 +520,6 @@ public class SystemJUnitTest {
         assertTrue(output.contains("Tania"));
     }
 
-<<<<<<< HEAD
-    // =========================
-    // WHITEBOX: INTERNAL LOGIC & BOUNDARY TESTS
-    // =========================
-
-    @Test
-    public void testRegistrationBoundaryConditions() {
-        // Path Coverage: Testing the 'null' and 'empty' branches of registerPlayer
-        assertFalse("Should reject null", pm.registerPlayer(null));
-        assertFalse("Should reject empty string", pm.registerPlayer(""));
-    }
-
-    @Test
-    public void testMatchLogicPathCoverage() {
-        // Path Coverage: Testing the branch where match is null vs active
-        // Record result for non-existent match ID
-        assertFalse("Should reject non-existent match ID", 
-            tm.recordMatchResult(pm, "NONEXISTENT", "Tania"));
-    }
-
-    @Test
-    public void testStateTransitionLogic() {
-        // Path Coverage: Testing the 'isPending' state logic
-        pm.registerPlayer("P1");
-        pm.registerPlayer("P2");
-        tm.addMatch(pm, "P1", "P2");
-        
-        // Transition to complete
-        tm.recordMatchResult(pm, "M001", "P1");
-        
-        // Attempt to record result for already completed match
-        boolean result = tm.recordMatchResult(pm, "M001", "P2");
-        assertFalse("Should not allow recording result for completed match", result);
-    }
-
-=======
     /*
      * White Box Testing
      *
@@ -599,7 +556,6 @@ public class SystemJUnitTest {
      * Expected:
      * recordMatchResult() returns false.
      */
->>>>>>> f0a9a3652f230f13bc630bcd459d9a025beb3097
     @Test
     public void testRejectInvalidWinner() {
         PlayerManager pm = new PlayerManager();
