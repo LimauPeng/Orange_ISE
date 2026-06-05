@@ -57,13 +57,13 @@ cd ~/Group5_ISErepo
 Compile the Java files:
 
 ```bash
-javac -d . Code/*.java
+javac *.java
 ```
 
 Run the program:
 
 ```bash
-java Code.Main
+java Main.java
 ```
 
 After running the program, the main menu will appear:
@@ -90,11 +90,10 @@ Code/test/SystemJUnitTest.java
 To run the JUnit tests in WSL, use the following commands:
 
 ```bash
-cd ~/Group5_ISErepo/Code/test
-chmod +x unittest
-chmod +x buildsystem/gradlew
-sh unittest
+cd Code/test
+./unittest
 ```
+
 
 The terminal will display the test results after the command is executed.
 

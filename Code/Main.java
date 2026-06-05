@@ -75,7 +75,7 @@ public class Main {
     }
 
     private static void handleRecordResult(Scanner scanner) {
-        System.out.print("Enter the Match ID: ");
+        System.out.print("Enter the Match ID (M001, M002, etc.): ");
         String matchId = scanner.nextLine().trim();
         System.out.print("Enter the winner's username: ");
         String winner = scanner.nextLine().trim();
