@@ -1,7 +1,8 @@
 package Code;
-
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.Test;
+import org.junit.*;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
+import static org.junit.Assert.*;
 
 public class SystemJUnitTest {
 
@@ -143,6 +144,40 @@ public class SystemJUnitTest {
 
         assertEquals(1, pm.getPlayerAt("Tania").getWins());
         assertEquals(1, pm.getPlayerAt("Aaseyah").getLosses());
+    }
+
+    // =========================
+    // WHITEBOX: INTERNAL LOGIC & BOUNDARY TESTS
+    // =========================
+
+    @Test
+    public void testRegistrationBoundaryConditions() {
+        // Path Coverage: Testing the 'null' and 'empty' branches of registerPlayer
+        assertFalse("Should reject null", pm.registerPlayer(null));
+        assertFalse("Should reject empty string", pm.registerPlayer(""));
+    }
+
+    @Test
+    public void testMatchLogicPathCoverage() {
+        // Path Coverage: Testing the branch where match is null vs active
+        // Record result for non-existent match ID
+        assertFalse("Should reject non-existent match ID", 
+            tm.recordMatchResult(pm, "NONEXISTENT", "Tania"));
+    }
+
+    @Test
+    public void testStateTransitionLogic() {
+        // Path Coverage: Testing the 'isPending' state logic
+        pm.registerPlayer("P1");
+        pm.registerPlayer("P2");
+        tm.addMatch(pm, "P1", "P2");
+        
+        // Transition to complete
+        tm.recordMatchResult(pm, "M001", "P1");
+        
+        // Attempt to record result for already completed match
+        boolean result = tm.recordMatchResult(pm, "M001", "P2");
+        assertFalse("Should not allow recording result for completed match", result);
     }
 
     @Test
