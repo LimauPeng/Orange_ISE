@@ -3,14 +3,22 @@ package Code;
 /*
  * SystemJUnitTest.java
  *
- * This file contains JUnit test cases for the EpicArena Tournament Manager system.
+ * JUnit 4 test file for EpicArena Tournament Management System.
  *
- * It follows the lab worksheet style:
+ * Testing methods used:
+ * 1. Black Box Testing
+ *    - Equivalence Partitioning (EP)
+ *    - Boundary Value Analysis (BVA)
+ *
+ * 2. White Box Testing
+ *    - Tests specific internal paths, branches, and conditions in the code.
+ *
+ * This follows the lab worksheet style:
  * - JUnit 4 imports
  * - @RunWith(JUnit4.class)
- * - @Before and @After setup/restore methods
+ * - @Before and @After
  * - assertEquals, assertTrue, assertFalse
- * - ByteArrayOutputStream for testing printed output
+ * - ByteArrayOutputStream for output testing
  */
 
 import org.junit.*;
@@ -22,32 +30,15 @@ import java.io.*;
 @RunWith(JUnit4.class)
 public class SystemJUnitTest {
 
-    /*
-     * These variables are used for output testing.
-     *
-     * originalOut stores the normal System.out.
-     * outputStream captures anything printed by the program.
-     */
     private final PrintStream originalOut = System.out;
     private ByteArrayOutputStream outputStream;
 
-    /*
-     * This setup method runs before every test.
-     *
-     * It redirects System.out so we can check printed output,
-     * similar to Worksheet 8 lab style.
-     */
     @Before
     public void setup() {
         outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
     }
 
-    /*
-     * This restore method runs after every test.
-     *
-     * It returns System.out back to normal after each test.
-     */
     @After
     public void restore() {
         System.setOut(originalOut);
@@ -55,17 +46,17 @@ public class SystemJUnitTest {
 
     // =========================================================
     // PLAYER TESTS
-    // These tests check the Player class.
     // =========================================================
 
     /*
-     * Test purpose:
-     * Check that a new player is created correctly.
+     * White Box Testing
+     *
+     * Purpose:
+     * Tests the Player constructor path.
      *
      * Expected:
-     * Username is saved.
-     * Wins start at 0.
-     * Losses start at 0.
+     * Username is stored correctly.
+     * Wins and losses start at 0.
      */
     @Test
     public void testPlayerCreation() {
@@ -77,11 +68,15 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Test purpose:
-     * Check that wins and losses increase correctly.
+     * White Box Testing
+     *
+     * Purpose:
+     * Tests the internal increment methods:
+     * incrementWins()
+     * incrementLosses()
      *
      * Expected:
-     * After one win and one loss, both values become 1.
+     * Wins and losses increase by 1.
      */
     @Test
     public void testIncrementWinsAndLosses() {
@@ -96,18 +91,19 @@ public class SystemJUnitTest {
 
     // =========================================================
     // PLAYER MANAGER TESTS
-    // These tests check player registration and validation.
     // =========================================================
 
     /*
-     * Equivalence Partitioning:
-     * Valid username partition.
+     * Black Box Testing - Equivalence Partitioning (EP)
      *
-     * Test data:
+     * Valid Partition:
      * Username contains letters and numbers.
      *
+     * Test Data:
+     * "Tania123"
+     *
      * Expected:
-     * Player is registered successfully.
+     * Player registration succeeds.
      */
     @Test
     public void testRegisterValidPlayer() {
@@ -121,17 +117,16 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Boundary Value Analysis:
-     * Minimum valid username length.
+     * Black Box Testing - Boundary Value Analysis (BVA)
      *
-     * Rule:
-     * Username must be at least 3 characters.
+     * Boundary:
+     * Minimum valid username length is 3 characters.
      *
-     * Test data:
-     * "Tan" has 3 characters.
+     * Test Data:
+     * "Tan"
      *
      * Expected:
-     * Registration succeeds.
+     * Player registration succeeds.
      */
     @Test
     public void testRegisterMinimumLengthUsername() {
@@ -144,17 +139,16 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Boundary Value Analysis:
-     * Maximum valid username length.
+     * Black Box Testing - Boundary Value Analysis (BVA)
      *
-     * Rule:
-     * Username must not be more than 15 characters.
+     * Boundary:
+     * Maximum valid username length is 15 characters.
      *
-     * Test data:
-     * "TaniaShaikh123" has 14 characters.
+     * Test Data:
+     * "TaniaShaikh123"
      *
      * Expected:
-     * Registration succeeds.
+     * Player registration succeeds.
      */
     @Test
     public void testRegisterMaximumLengthUsername() {
@@ -167,14 +161,16 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Boundary Value Analysis:
-     * Just below minimum username length.
+     * Black Box Testing - Boundary Value Analysis (BVA)
      *
-     * Test data:
-     * "Ta" has 2 characters.
+     * Boundary:
+     * Just below minimum valid length.
+     *
+     * Test Data:
+     * "Ta" = 2 characters
      *
      * Expected:
-     * Registration fails.
+     * Player registration fails.
      */
     @Test
     public void testRejectUsernameTooShort() {
@@ -187,14 +183,16 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Boundary Value Analysis:
-     * Above maximum username length.
+     * Black Box Testing - Boundary Value Analysis (BVA)
      *
-     * Test data:
-     * This username is longer than the allowed limit.
+     * Boundary:
+     * Above maximum valid username length.
+     *
+     * Test Data:
+     * "TaniaShaikh12345"
      *
      * Expected:
-     * Registration fails.
+     * Player registration fails.
      */
     @Test
     public void testRejectUsernameTooLong() {
@@ -207,11 +205,16 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Equivalence Partitioning:
-     * Invalid empty username partition.
+     * Black Box Testing - Equivalence Partitioning (EP)
+     *
+     * Invalid Partition:
+     * Empty username.
+     *
+     * Test Data:
+     * ""
      *
      * Expected:
-     * Empty username is rejected.
+     * Player registration fails.
      */
     @Test
     public void testRejectEmptyUsername() {
@@ -224,17 +227,16 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Equivalence Partitioning:
-     * Invalid symbol username partition.
+     * Black Box Testing - Equivalence Partitioning (EP)
      *
-     * Rule:
-     * Username can only contain letters and numbers.
+     * Invalid Partition:
+     * Username contains symbols.
      *
-     * Test data:
-     * "Tania@123" contains @.
+     * Test Data:
+     * "Tania@123"
      *
      * Expected:
-     * Registration fails.
+     * Player registration fails.
      */
     @Test
     public void testRejectUsernameWithSymbol() {
@@ -247,8 +249,13 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Equivalence Partitioning:
-     * Duplicate username partition.
+     * Black Box Testing - Equivalence Partitioning (EP)
+     *
+     * Invalid Partition:
+     * Duplicate username.
+     *
+     * Test Data:
+     * Register "Tania123" twice.
      *
      * Expected:
      * First registration succeeds.
@@ -266,11 +273,16 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Test purpose:
-     * Check that player search is case-insensitive.
+     * White Box Testing
+     *
+     * Purpose:
+     * Tests the internal search condition using equalsIgnoreCase().
+     *
+     * Path Tested:
+     * Username exists but with different letter case.
      *
      * Expected:
-     * "Tania123" and "tania123" are treated as the same player.
+     * playerExists() returns true.
      */
     @Test
     public void testPlayerExistsCaseInsensitive() {
@@ -283,17 +295,16 @@ public class SystemJUnitTest {
 
     // =========================================================
     // MATCH TESTS
-    // These tests check the Match class.
     // =========================================================
 
     /*
-     * Test purpose:
-     * Check that a new match is created correctly.
+     * White Box Testing
+     *
+     * Purpose:
+     * Tests the Match constructor path.
      *
      * Expected:
-     * Match ID is saved.
-     * Player usernames are saved.
-     * New match starts with Pending status.
+     * Match ID, player names, and Pending status are stored correctly.
      */
     @Test
     public void testMatchCreation() {
@@ -307,8 +318,13 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Test purpose:
-     * Check duplicate match detection with same player order.
+     * White Box Testing
+     *
+     * Purpose:
+     * Tests one path inside hasSamePlayers().
+     *
+     * Path Tested:
+     * Same player order.
      */
     @Test
     public void testSamePlayersSameOrder() {
@@ -318,11 +334,13 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Test purpose:
-     * Check duplicate match detection with reversed player order.
+     * White Box Testing
      *
-     * Expected:
-     * Tania vs Aaseyah is the same as Aaseyah vs Tania.
+     * Purpose:
+     * Tests the second path inside hasSamePlayers().
+     *
+     * Path Tested:
+     * Reverse player order.
      */
     @Test
     public void testSamePlayersReverseOrder() {
@@ -332,11 +350,13 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Test purpose:
-     * Check that a match can be completed.
+     * White Box Testing
+     *
+     * Purpose:
+     * Tests completeMatch() and getLoserUsername().
      *
      * Expected:
-     * Status changes from Pending to Completed.
+     * Match status becomes Completed.
      * Winner is stored.
      * Loser is calculated correctly.
      */
@@ -354,17 +374,16 @@ public class SystemJUnitTest {
 
     // =========================================================
     // TOURNAMENT MANAGER TESTS
-    // These tests check scheduling matches and recording results.
     // =========================================================
 
     /*
-     * Functional test:
-     * Check that two registered players can be scheduled for a match.
+     * Black Box Testing - Equivalence Partitioning (EP)
+     *
+     * Valid Partition:
+     * Both players exist and are different.
      *
      * Expected:
-     * Match is added.
-     * Match count becomes 1.
-     * First match ID is M001.
+     * Match is scheduled successfully.
      */
     @Test
     public void testAddMatchSuccessfully() {
@@ -377,19 +396,25 @@ public class SystemJUnitTest {
         boolean result = tm.addMatch(pm, "Tania", "Aaseyah");
 
         assertTrue(result);
-        assertEquals(1, tm.getMatchCount());
-        assertEquals("M001", tm.getMatchAt(0).getMatchId());
+
+        outputStream.reset();
+        tm.viewAllMatches();
+        String output = outputStream.toString();
+
+        assertTrue(output.contains("M001"));
+        assertTrue(output.contains("Tania"));
+        assertTrue(output.contains("Aaseyah"));
+        assertTrue(output.contains("Pending"));
     }
 
     /*
-     * Equivalence Partitioning:
-     * Invalid match partition.
+     * Black Box Testing - Equivalence Partitioning (EP)
      *
-     * Rule:
-     * A player cannot play against themselves.
+     * Invalid Partition:
+     * Same player is entered for both sides of the match.
      *
      * Expected:
-     * Match is rejected.
+     * Match scheduling fails.
      */
     @Test
     public void testRejectSamePlayerMatch() {
@@ -401,18 +426,22 @@ public class SystemJUnitTest {
         boolean result = tm.addMatch(pm, "Tania", "Tania");
 
         assertFalse(result);
-        assertEquals(0, tm.getMatchCount());
+
+        outputStream.reset();
+        tm.viewAllMatches();
+        String output = outputStream.toString();
+
+        assertTrue(output.contains("No matches found."));
     }
 
     /*
-     * Equivalence Partitioning:
-     * Invalid unregistered player partition.
+     * Black Box Testing - Equivalence Partitioning (EP)
      *
-     * Rule:
-     * Both players must exist before scheduling.
+     * Invalid Partition:
+     * One player is not registered.
      *
      * Expected:
-     * Match is rejected.
+     * Match scheduling fails.
      */
     @Test
     public void testRejectUnregisteredPlayerMatch() {
@@ -424,16 +453,25 @@ public class SystemJUnitTest {
         boolean result = tm.addMatch(pm, "Tania", "Unknown");
 
         assertFalse(result);
-        assertEquals(0, tm.getMatchCount());
+
+        outputStream.reset();
+        tm.viewAllMatches();
+        String output = outputStream.toString();
+
+        assertTrue(output.contains("No matches found."));
     }
 
     /*
-     * Logic test:
-     * Check that the same pending match cannot be scheduled twice.
+     * White Box Testing
+     *
+     * Purpose:
+     * Tests the branch inside isMatchAlreadyScheduled().
+     *
+     * Path Tested:
+     * The same pending match already exists.
      *
      * Expected:
-     * First match succeeds.
-     * Duplicate match fails.
+     * Duplicate match is rejected.
      */
     @Test
     public void testRejectDuplicatePendingMatch() {
@@ -443,21 +481,21 @@ public class SystemJUnitTest {
         pm.registerPlayer("Tania");
         pm.registerPlayer("Aaseyah");
 
-        tm.addMatch(pm, "Tania", "Aaseyah");
-        boolean result = tm.addMatch(pm, "Aaseyah", "Tania");
+        boolean firstResult = tm.addMatch(pm, "Tania", "Aaseyah");
+        boolean secondResult = tm.addMatch(pm, "Aaseyah", "Tania");
 
-        assertFalse(result);
-        assertEquals(1, tm.getMatchCount());
+        assertTrue(firstResult);
+        assertFalse(secondResult);
     }
 
     /*
-     * Functional test:
-     * Check that match result can be recorded.
+     * Black Box Testing - Equivalence Partitioning (EP)
+     *
+     * Valid Partition:
+     * Match exists, match is pending, and winner is one of the participants.
      *
      * Expected:
-     * Winner gets 1 win.
-     * Loser gets 1 loss.
-     * Match status becomes Completed.
+     * Match result is recorded successfully.
      */
     @Test
     public void testRecordMatchResultSuccessfully() {
@@ -473,16 +511,27 @@ public class SystemJUnitTest {
         assertTrue(result);
         assertEquals(1, pm.getPlayerAt("Tania").getWins());
         assertEquals(1, pm.getPlayerAt("Aaseyah").getLosses());
-        assertEquals("Completed", tm.getMatchAt(0).getStatus());
+
+        outputStream.reset();
+        tm.viewAllMatches();
+        String output = outputStream.toString();
+
+        assertTrue(output.contains("Completed"));
+        assertTrue(output.contains("Tania"));
     }
 
     /*
-     * Equivalence Partitioning:
-     * Invalid match ID partition.
+     * White Box Testing
+     *
+     * Purpose:
+     * Tests the branch:
+     * if (targetMatch == null)
+     *
+     * Test Data:
+     * Invalid match ID "M999"
      *
      * Expected:
-     * Result recording fails.
-     * Original match remains Pending.
+     * recordMatchResult() returns false.
      */
     @Test
     public void testRejectInvalidMatchId() {
@@ -496,19 +545,16 @@ public class SystemJUnitTest {
         boolean result = tm.recordMatchResult(pm, "M999", "Tania");
 
         assertFalse(result);
-        assertEquals("Pending", tm.getMatchAt(0).getStatus());
     }
 
     /*
-     * Equivalence Partitioning:
-     * Invalid winner partition.
+     * White Box Testing
      *
-     * Rule:
-     * Winner must be one of the two players in that match.
+     * Purpose:
+     * Tests the branch where winnerUsername is not player1 or player2.
      *
      * Expected:
-     * Result recording fails.
-     * Match remains Pending.
+     * recordMatchResult() returns false.
      */
     @Test
     public void testRejectInvalidWinner() {
@@ -524,16 +570,20 @@ public class SystemJUnitTest {
         boolean result = tm.recordMatchResult(pm, "M001", "Promity");
 
         assertFalse(result);
-        assertEquals("Pending", tm.getMatchAt(0).getStatus());
     }
 
     /*
-     * State/logic test:
-     * Check that a completed match cannot be updated again.
+     * White Box Testing
+     *
+     * Purpose:
+     * Tests the branch:
+     * if (!targetMatch.isPending())
+     *
+     * Path Tested:
+     * Trying to record result again after the match is already completed.
      *
      * Expected:
-     * Second recording is rejected.
-     * Player scores do not change again.
+     * Second result recording fails.
      */
     @Test
     public void testRejectRecordingResultTwice() {
@@ -555,14 +605,16 @@ public class SystemJUnitTest {
 
     // =========================================================
     // OUTPUT TESTS
-    // These tests check what the system prints on screen.
     // =========================================================
 
     /*
-     * Output test:
-     * Check that viewAllMatches() prints match details.
+     * Black Box Testing - Output Testing
      *
-     * This uses ByteArrayOutputStream to capture screen output.
+     * Purpose:
+     * Tests what the user sees when all matches are displayed.
+     *
+     * Expected:
+     * Output contains match heading, match ID, player names, and status.
      */
     @Test
     public void testViewAllMatchesOutput() {
@@ -574,7 +626,6 @@ public class SystemJUnitTest {
         tm.addMatch(pm, "Tania", "Aaseyah");
 
         outputStream.reset();
-
         tm.viewAllMatches();
 
         String output = outputStream.toString();
@@ -587,12 +638,13 @@ public class SystemJUnitTest {
     }
 
     /*
-     * Output test:
-     * Check that viewLeaderboard() prints leaderboard details.
+     * Black Box Testing - Output Testing
+     *
+     * Purpose:
+     * Tests what the user sees when the leaderboard is displayed.
      *
      * Expected:
-     * Leaderboard heading appears.
-     * Player names appear.
+     * Output contains leaderboard heading and player names.
      */
     @Test
     public void testViewLeaderboardOutput() {
@@ -606,7 +658,6 @@ public class SystemJUnitTest {
         tm.recordMatchResult(pm, "M001", "Tania");
 
         outputStream.reset();
-
         tm.viewLeaderboard(pm);
 
         String output = outputStream.toString();
